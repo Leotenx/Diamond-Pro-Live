@@ -262,7 +262,7 @@ renderBalance();
    ============================================================ */
 const video = $('#camVideo');
 const videoBg = $('#camVideoBg');
-let cssZoom = 1; /* vertical ecrã completo, um pouco ampliado face ao longe */
+let cssZoom = 0.78; /* longe: cabeça+ombros, sem crop gigante do cover */
 
 async function startCamera() {
   stopCamera();
@@ -290,10 +290,29 @@ async function startCamera() {
   }
   if (!stream) throw lastErr || new Error('camera_unavailable');
 
+  /* Lente frontal mais larga, se o telemóvel a expuser: depois da
+     permissão os rótulos aparecem; tenta ultra-wide/wide frontal
+     uma vez e só troca se abrir com sucesso. */
+  if (state.facing === 'user' && navigator.mediaDevices.enumerateDevices) {
+    try {
+      const curId = stream.getVideoTracks()[0].getSettings().deviceId;
+      const devs = await navigator.mediaDevices.enumerateDevices();
+      const wide = devs.find(d => d.kind === 'videoinput' && d.deviceId !== curId &&
+        /ultra|0\.5|wide/i.test(d.label) && !/back|rear|traseira/i.test(d.label));
+      if (wide) {
+        const wideStream = await navigator.mediaDevices.getUserMedia({
+          video: { deviceId: { exact: wide.deviceId }, width: { ideal: 1080 },
+            height: { ideal: 1920 }, aspectRatio: { ideal: 9 / 16 } }, audio });
+        stream.getTracks().forEach(t => t.stop());
+        stream = wideStream;
+      }
+    } catch { /* fica a frontal normal, zoom mínimo + escala 0,78 */ }
+  }
+
   state.stream = stream;
   video.srcObject = stream;
   if (videoBg) videoBg.srcObject = stream;
-  cssZoom = 1; applyCssZoom();
+  cssZoom = 0.78; applyCssZoom();
 
   /* Qualidade real da lente: zoom mínimo (alvo 0,4x, cabeça+ombros
      longe) e foco/exposição/balanço contínuos quando expostos. */
@@ -371,7 +390,7 @@ function applyCssZoom() {
 }
 
 /* Zoom só pinça de dois dedos (sem botões de zoom) */
-let pinchStart = 0, pinchZoomStart = 1;
+let pinchStart = 0, pinchZoomStart = 0.78;
 const stage = $('#cameraStage');
 stage.addEventListener('touchstart', e => {
   if (e.touches.length === 2) {
@@ -384,7 +403,7 @@ stage.addEventListener('touchmove', e => {
   if (e.touches.length === 2 && pinchStart > 0) {
     const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
                          e.touches[0].clientY - e.touches[1].clientY);
-    cssZoom = Math.min(3, Math.max(1, pinchZoomStart * d / pinchStart));
+    cssZoom = Math.min(3, Math.max(0.78, pinchZoomStart * d / pinchStart));
     applyCssZoom();
   }
 }, { passive: true });

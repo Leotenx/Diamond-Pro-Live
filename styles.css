@@ -1097,3 +1097,8 @@ textarea{background:#1a1a1a;color:#fff;border:1px solid rgba(255,255,255,.2);bor
 .guest-seat button{background:#fe2c55;color:#fff;border:0;border-radius:999px;padding:8px 13px;font-weight:900;font-size:.76rem}
 .guest-seat.me button{background:#25f4ee;color:#000}.guest-seat.pedido button{background:#f5c542;color:#000}
 input[type="range"]{width:100%;accent-color:#fe2c55}
+
+/* ===== v16: câmara longe sobre preto premium, sem caixa/desfocado ===== */
+#cameraStage{background:radial-gradient(90% 70% at 50% 38%,#14102e 0%,#050514 55%,#000 100%)}
+#camVideoBg{display:none!important}
+#camVideo{border-radius:0}
