@@ -114,12 +114,12 @@ const storyHtml = DEMO_STORIES.map(([ini, name, cls]) =>
 $('#stories').innerHTML = storyHtml;
 $('#inboxStories').innerHTML = storyHtml;
 const lisbonScene = `<svg class="lisbon-scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131a4d"/><stop offset=".55" stop-color="#2a1660"/><stop offset="1" stop-color="#0a1030"/></linearGradient>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0e33"/><stop offset=".55" stop-color="#1a0f42"/><stop offset="1" stop-color="#0a1030"/></linearGradient>
 <linearGradient id="tram" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset=".6" stop-color="#f5a623"/><stop offset="1" stop-color="#c96a12"/></linearGradient></defs>
 <rect width="400" height="760" fill="url(#sky)"/>
 <circle cx="330" cy="90" r="26" fill="#ffe9a8" opacity=".85"/>
-<path d="M0 330 Q120 210 230 255 T400 215 V760 H0Z" fill="#1b2150"/>
-<path d="M0 405 Q140 300 260 340 T400 320 V760 H0Z" fill="#141a42"/>
+<path d="M0 330 Q120 210 230 255 T400 215 V760 H0Z" fill="#12163d"/>
+<path d="M0 405 Q140 300 260 340 T400 320 V760 H0Z" fill="#0d1130"/>
 ${Array.from({length:70},(_,i)=>`<rect x="${(i*53)%400}" y="${255+(i*37)%190}" width="7" height="9" rx="1" fill="${i%3?'#ffd98a':'#9fdcff'}" opacity=".85"/>`).join('')}
 <path d="M0 760 L150 470 H255 L400 760Z" fill="#0d1233"/>
 <path d="M70 760 L185 480 M330 760 L225 480" stroke="#7d8cff" stroke-width="3" opacity=".7"/>
@@ -221,14 +221,20 @@ let cssZoom = 1;
 
 async function startCamera() {
   stopCamera();
-  const audio = { echoCancellation: true, noiseSuppression: true };
-  /* Frontal por defeito (state.facing='user'): exact primeiro para
-     nunca abrir a traseira/chão; fallbacks seguros a seguir. */
+  const audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: true,
+    sampleRate: { ideal: 48000 }, channelCount: { ideal: 1 } };
+  /* Frontal por defeito (state.facing='user'), sem inversão: exact
+     primeiro para nunca abrir a traseira/chão. Máxima qualidade
+     portrait: 1080x1920, 60fps se suportado, sem resize borrado;
+     fallbacks altos a seguir. */
+  const vq = (facing, w, h, fps) => ({ facingMode: facing, width: { ideal: w, max: 1440 },
+    height: { ideal: h, max: 2560 }, aspectRatio: { ideal: 9 / 16 },
+    frameRate: { ideal: fps, max: 60 }, resizeMode: 'none' });
   const attempts = [
-    { video: { facingMode: { exact: state.facing }, width: { ideal: 1080 }, height: { ideal: 1920 },
-        aspectRatio: { ideal: 9 / 16 } }, audio },
-    { video: { facingMode: { ideal: state.facing }, width: { ideal: 720 }, height: { ideal: 1280 },
-        aspectRatio: { ideal: 9 / 16 } }, audio },
+    { video: vq({ exact: state.facing }, 1080, 1920, 60), audio },
+    { video: vq({ exact: state.facing }, 1080, 1920, 30), audio },
+    { video: vq({ ideal: state.facing }, 1080, 1920, 30), audio },
+    { video: vq({ ideal: state.facing }, 720, 1280, 30), audio },
     { video: { facingMode: state.facing }, audio },
     { video: true, audio }
   ];
@@ -243,18 +249,28 @@ async function startCamera() {
   video.srcObject = stream;
   cssZoom = 1; applyCssZoom();
 
-  /* Zoom mínimo real da lente (alvo 0,4×) quando o browser expõe. */
+  /* Qualidade real da lente: zoom mínimo (alvo 0,4x, cabeça+ombros
+     longe) e foco/exposição/balanço contínuos quando expostos. */
   const track = stream.getVideoTracks()[0];
   try {
     const caps = track.getCapabilities ? track.getCapabilities() : {};
-    if (caps.zoom) {
-      const min = Math.max(caps.zoom.min || 0.4, 0.4);
-      await track.applyConstraints({ advanced: [{ zoom: min }] });
-    }
-  } catch { /* sem zoom de lente: fica o enquadramento portrait */ }
+    const adv = {};
+    if (caps.zoom) adv.zoom = Math.max(caps.zoom.min || 0.4, 0.4);
+    if (caps.focusMode && caps.focusMode.includes('continuous')) adv.focusMode = 'continuous';
+    if (caps.exposureMode && caps.exposureMode.includes('continuous')) adv.exposureMode = 'continuous';
+    if (caps.whiteBalanceMode && caps.whiteBalanceMode.includes('continuous')) adv.whiteBalanceMode = 'continuous';
+    if (Object.keys(adv).length) await track.applyConstraints({ advanced: [adv] });
+  } catch { /* sem controlos de lente: fica o enquadramento portrait */ }
 
   $('#micBadge').hidden = !stream.getAudioTracks().length;
   await video.play().catch(() => {});
+  /* Resolução real pequena no selo do microfone (sem botão extra). */
+  try {
+    const st = track.getSettings ? track.getSettings() : {};
+    const w = st.width || video.videoWidth, h = st.height || video.videoHeight;
+    const fps = st.frameRate ? ' · ' + Math.round(st.frameRate) + 'fps' : '';
+    if (w && h) $('#micBadge').innerHTML = '🎙️ ' + T.micOn + ' · ' + w + '×' + h + fps;
+  } catch { /* mantém o selo simples */ }
 }
 
 function stopCamera() {

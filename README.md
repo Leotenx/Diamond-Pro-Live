@@ -4,7 +4,7 @@ App futurística de lives: feed Para Ti, histórias, amigos, entrada, perfil
 verificado, câmara/Criar, live solo, batalhas, reuniões aberto/privado,
 presentes em diamantes (1–9.999, leão 3D máximo), carteira e recarga.
 
-**Tema:** Liquid Glass azul/roxo/dourado em toda a app.
+**Tema:** escuro premium azul-noite/roxo quase preto, glass escuro, acentos roxo/dourado discretos (v7, menos azul). Câmara frontal 1080×1920, 60fps se suportado.
 
 Servidor Node **sem dependências externas**, estrutura **plana sem pastas**: todos os ficheiros na raiz.
 
@@ -59,7 +59,7 @@ Servidor Node **sem dependências externas**, estrutura **plana sem pastas**: to
 - Criar: só bola vermelha, 10 min / 60 s / 15 s / FOTO,
   CÂMARA / CRIAR / LIVE / REUNIÃO espaçados.
 - Pré-live: Inverter, Melhorar, Efeitos, Definições, Multiconvidados,
-  título, objetivo, botão **Iniciar uma LIVE** pequeno azul/roxo.
+  título, objetivo, botão **Iniciar uma LIVE** pequeno roxo escuro.
 - Live: chat pequeno por cima, barra de escrever pequena,
   emoji/rosa/presente/partilhar pequenos, tap-tap com coração vermelho.
 - Saída: carregar sair/desligar pede **confirmar para desligar**; só
