@@ -1,0 +1,1 @@
+{"description":"DIAMOND PRO LIVE — app de lives, batalhas e presentes em diamantes","engines":{"node":">=18"},"name":"diamond-pro-live","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
