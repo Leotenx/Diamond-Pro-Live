@@ -261,8 +261,7 @@ renderBalance();
    - Zoom só com pinça de dois dedos. Microfone ligado.
    ============================================================ */
 const video = $('#camVideo');
-const videoBg = $('#camVideoBg');
-let cssZoom = 0.78; /* longe: cabeça+ombros, sem crop gigante do cover */
+let cssZoom = 1; /* normal ecrã completo; longe vem da lente/zoom mínimo, sem escala digital */
 
 async function startCamera() {
   stopCamera();
@@ -298,21 +297,45 @@ async function startCamera() {
       const curId = stream.getVideoTracks()[0].getSettings().deviceId;
       const devs = await navigator.mediaDevices.enumerateDevices();
       const wide = devs.find(d => d.kind === 'videoinput' && d.deviceId !== curId &&
-        /ultra|0\.5|wide/i.test(d.label) && !/back|rear|traseira/i.test(d.label));
+        /ultra|0\.5|wide|front|face|user|truedepth/i.test(d.label) && !/back|rear|traseira/i.test(d.label));
       if (wide) {
         const wideStream = await navigator.mediaDevices.getUserMedia({
           video: { deviceId: { exact: wide.deviceId }, width: { ideal: 1080 },
-            height: { ideal: 1920 }, aspectRatio: { ideal: 9 / 16 } }, audio });
+            height: { ideal: 1920 }, aspectRatio: { ideal: 9 / 16 },
+            frameRate: { ideal: 30, max: 60 }, resizeMode: 'none' }, audio });
         stream.getTracks().forEach(t => t.stop());
         stream = wideStream;
       }
-    } catch { /* fica a frontal normal, zoom mínimo + escala 0,78 */ }
+    } catch { /* fica a frontal normal com zoom mínimo da lente */ }
   }
+
+  /* Adaptar ao iPhone: se entregou landscape (crop/zoom no cover),
+     tenta modos portrait reais da mesma câmara — campo mais largo,
+     sem crop digital extra — e fica com o primeiro portrait. */
+  try {
+    const s0 = stream.getVideoTracks()[0].getSettings();
+    if (s0.width > s0.height) {
+      for (const [w, h] of [[1080, 1920], [720, 1280], [540, 960]]) {
+        try {
+          const alt = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { exact: state.facing }, width: { exact: w },
+              height: { exact: h }, aspectRatio: { exact: 9 / 16 },
+              frameRate: { ideal: 30, max: 60 }, resizeMode: 'none' }, audio });
+          const sa = alt.getVideoTracks()[0].getSettings();
+          if (sa.height >= sa.width) {
+            stream.getTracks().forEach(t => t.stop());
+            stream = alt;
+            break;
+          }
+          alt.getTracks().forEach(t => t.stop());
+        } catch { /* modo não suportado: tenta o seguinte */ }
+      }
+    }
+  } catch { /* fica o stream atual com zoom mínimo */ }
 
   state.stream = stream;
   video.srcObject = stream;
-  if (videoBg) videoBg.srcObject = stream;
-  cssZoom = 0.78; applyCssZoom();
+  cssZoom = 1; applyCssZoom();
 
   /* Qualidade real da lente: zoom mínimo (alvo 0,4x, cabeça+ombros
      longe) e foco/exposição/balanço contínuos quando expostos. */
@@ -329,7 +352,6 @@ async function startCamera() {
 
   $('#micBadge').hidden = !stream.getAudioTracks().length;
   await video.play().catch(() => {});
-  if (videoBg) videoBg.play().catch(() => {});
   fitCameraFrame();
   /* Resolução real pequena no selo do microfone (sem botão extra). */
   try {
@@ -343,15 +365,12 @@ async function startCamera() {
 function stopCamera() {
   if (state.stream) state.stream.getTracks().forEach(t => t.stop());
   state.stream = null; video.srcObject = null;
-  if (videoBg) videoBg.srcObject = null;
   stage.classList.remove('cam-landscape');
   $('#micBadge').hidden = true;
 }
 
-/* iOS pode entregar 1920x1080 landscape mesmo pedindo portrait.
-   Nesse caso NUNCA cover (crop = zoom gigante no boné): vídeo inteiro
-   contain centrado, pessoa longe cabeça+ombros, fundo desfocado discreto
-   do mesmo stream atrás. Portrait real => cover ecrã todo. */
+/* Vídeo normal vertical ecrã completo (cover), sem fundo desfocado
+   nem caixa. O afastamento vem da lente mais larga + zoom mínimo. */
 function fitCameraFrame() {
   const w = video.videoWidth, h = video.videoHeight;
   if (!w || !h) return;
@@ -386,11 +405,10 @@ function applyCssZoom() {
      A foto/vídeo gravados continuam sem espelho (imagem real). */
   const mirror = state.facing === 'user' ? -1 : 1;
   video.style.transform = `scale(${mirror * cssZoom}, ${cssZoom})`;
-  if (videoBg) videoBg.style.transform = video.style.transform;
 }
 
 /* Zoom só pinça de dois dedos (sem botões de zoom) */
-let pinchStart = 0, pinchZoomStart = 0.78;
+let pinchStart = 0, pinchZoomStart = 1;
 const stage = $('#cameraStage');
 stage.addEventListener('touchstart', e => {
   if (e.touches.length === 2) {
@@ -403,7 +421,7 @@ stage.addEventListener('touchmove', e => {
   if (e.touches.length === 2 && pinchStart > 0) {
     const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
                          e.touches[0].clientY - e.touches[1].clientY);
-    cssZoom = Math.min(3, Math.max(0.78, pinchZoomStart * d / pinchStart));
+    cssZoom = Math.min(3, Math.max(1, pinchZoomStart * d / pinchStart));
     applyCssZoom();
   }
 }, { passive: true });

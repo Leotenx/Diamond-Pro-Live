@@ -1102,3 +1102,12 @@ input[type="range"]{width:100%;accent-color:#fe2c55}
 #cameraStage{background:radial-gradient(90% 70% at 50% 38%,#14102e 0%,#050514 55%,#000 100%)}
 #camVideoBg{display:none!important}
 #camVideo{border-radius:0}
+
+/* ===== v17: câmara normal ecrã completo, sem desfocado à volta =====
+   Sem escala 0,78, sem gradiente/fundo visível: vídeo vertical cover
+   atrás dos botões. Longe = lente larga do iPhone + zoom mínimo real. */
+#cameraStage{background:#000!important}
+#camVideoBg{display:none!important}
+#camVideo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center center!important;background:#000!important}
+#cameraStage.cam-landscape #camVideo{object-fit:cover!important}
