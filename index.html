@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>DIAMOND PRO LIVE</title>
+<meta name="theme-color" content="#07031a">
+<link rel="icon" href="/logo.webp">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="bg-gem" aria-hidden="true"><img src="/logo.webp" alt=""></div>
+
+<header id="topbar">
+  <img class="logo" src="/logo.webp" alt="DIAMOND PRO LIVE">
+  <div class="brand">DIAMOND <span>PRO LIVE</span></div>
+  <button class="icon-btn" id="btnWalletTop" aria-label="Carteira">💎 <b id="balanceTop">0</b></button>
+</header>
+
+<main id="screens">
+  <section class="screen active" id="screen-home">
+    <div class="stories" id="stories"></div>
+    <div class="feed-tabs"><button class="on" data-i18n="forYou">Para Ti</button><button data-i18n="following">A seguir</button></div>
+    <div id="feed"></div>
+  </section>
+
+  <section class="screen" id="screen-friends">
+    <h2 data-i18n="friends">Amigos</h2>
+    <p class="muted" data-i18n="nearbyNote">Sem mapa. Pessoas perto só aparecem com a tua permissão de localização.</p>
+    <button class="glass-btn" id="btnNearby" data-i18n="allowNearby">Permitir pessoas perto</button>
+    <div id="friendsList"></div>
+  </section>
+
+  <section class="screen" id="screen-inbox">
+    <h2 data-i18n="inbox">Entrada</h2>
+    <div id="inboxList"></div>
+  </section>
+
+  <section class="screen" id="screen-profile">
+    <div class="cover" id="profileCover"></div>
+    <div class="profile-head">
+      <img class="avatar big" src="/logo.webp" alt="">
+      <div>
+        <div class="pname">Leomonde <span class="verified" title="Verificado">✔</span></div>
+        <div class="muted">@leomonde · DIAMOND PRO LIVE</div>
+      </div>
+      <div class="profile-tools">
+        <button class="icon-btn small" id="btnWallet" aria-label="Carteira">💎</button>
+        <button class="icon-btn small" id="btnSettings" aria-label="Definições">⚙️</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>0</b><span data-i18n="following">A seguir</span></div>
+      <div><b>0</b><span data-i18n="followers">Seguidores</span></div>
+      <div><b>0</b><span data-i18n="likes">Gostos</span></div>
+    </div>
+    <div class="theme-row" id="themeRow"></div>
+    <button class="glass-btn" id="btnVerified">✔ <span data-i18n="getVerified">Selo verificado</span> — 15 €</button>
+    <button class="glass-btn" id="btnRegister" data-i18n="createAccount">Criar conta</button>
+    <div class="posts" id="posts"></div>
+  </section>
+</main>
+
+<nav id="bottomNav">
+  <button data-screen="home" class="on"><span>🏠</span><small data-i18n="home">Início</small></button>
+  <button data-screen="friends"><span>👥</span><small data-i18n="friends">Amigos</small></button>
+  <button id="btnCreate" class="plus" aria-label="Criar"><span>+</span></button>
+  <button data-screen="inbox"><span>✉️</span><small data-i18n="inbox">Entrada</small></button>
+  <button data-screen="profile"><span>👤</span><small data-i18n="profile">Perfil</small></button>
+</nav>
+
+<div id="cameraStage" hidden>
+  <video id="camVideo" autoplay playsinline muted></video>
+  <div id="battlePane" hidden>
+    <div class="battle-wait">⚔️<br><span data-i18n="waitingOpponent">A aguardar adversário…</span></div>
+    <div class="battle-score"><span id="scoreMe">0</span> 💎 <span id="scoreOpp">0</span></div>
+  </div>
+  <div id="meetingGrid" hidden></div>
+  <div id="giftFx" aria-hidden="true"></div>
+  <div id="heartLayer" aria-hidden="true"></div>
+
+  <button id="btnBack" aria-label="Voltar atrás">‹</button>
+  <div id="camWarn" hidden></div>
+  <div id="micBadge" hidden>🎙️ <span data-i18n="micOn">microfone ligado</span></div>
+
+  <div class="cam-panel" id="panelCreate">
+    <div class="durations">
+      <button data-dur="10min">10 min</button><button data-dur="60s" class="on">60 s</button>
+      <button data-dur="15s">15 s</button><button data-dur="foto" data-i18n="photo">FOTO</button>
+    </div>
+    <button id="btnRecord" aria-label="Gravar"></button>
+    <div class="create-modes">
+      <button data-mode="camera" class="on" data-i18n="camera">CÂMARA</button>
+      <button data-mode="criar" data-i18n="create">CRIAR</button>
+      <button data-mode="live">LIVE</button>
+      <button data-mode="reuniao" data-i18n="meeting">REUNIÃO</button>
+    </div>
+  </div>
+
+  <div class="cam-panel" id="panelPreLive" hidden>
+    <div class="prelive-tools">
+      <button id="toolFlip"><span>🔄</span><small data-i18n="flip">Inverter</small></button>
+      <button id="toolEnhance"><span>✨</span><small data-i18n="enhance">Melhorar</small></button>
+      <button id="toolEffects"><span>💎</span><small data-i18n="effects">Efeitos</small></button>
+      <button id="toolSettings"><span>⚙️</span><small data-i18n="settings">Definições</small></button>
+      <button id="toolGuests"><span>👥</span><small data-i18n="multiGuests">Multiconvidados</small></button>
+    </div>
+    <input id="liveTitle" maxlength="60" placeholder="Adiciona um título">
+    <input id="liveGoal" maxlength="60" placeholder="🎯 Objetivo da LIVE">
+    <button id="btnStartLive" data-i18n="startLive">Iniciar uma LIVE</button>
+    <div class="create-modes">
+      <button data-mode="camera" data-i18n="camera">CÂMARA</button>
+      <button data-mode="criar" data-i18n="create">CRIAR</button>
+      <button data-mode="live" class="on">LIVE</button>
+      <button data-mode="reuniao" data-i18n="meeting">REUNIÃO</button>
+    </div>
+  </div>
+
+  <div class="cam-panel" id="panelMeeting" hidden>
+    <div class="meeting-toggle">
+      <button id="meetOpen" class="on" data-i18n="open">Aberto</button>
+      <button id="meetPrivate" data-i18n="private">Privado</button>
+    </div>
+    <p class="meet-note" id="meetNote" data-i18n="meetOpenNote">Reunião aberta: espectadores ouvem.</p>
+    <div class="create-modes">
+      <button data-mode="camera" data-i18n="camera">CÂMARA</button>
+      <button data-mode="criar" data-i18n="create">CRIAR</button>
+      <button data-mode="live">LIVE</button>
+      <button data-mode="reuniao" class="on" data-i18n="meeting">REUNIÃO</button>
+    </div>
+  </div>
+
+  <div class="cam-panel" id="panelLive" hidden>
+    <div class="live-top">
+      <div class="live-id"><img src="/logo.webp" alt=""><div><b>Leomonde ✔</b><small>❤️ <span id="liveLikes">0</span></small></div></div>
+      <button class="mini-btn" id="btnBattle">⚔️ <span data-i18n="battle">Batalha</span></button>
+      <div class="live-viewers">👁️ <span id="liveViewers">0</span></div>
+      <button class="mini-btn danger" id="btnExitLive" aria-label="Sair">✕</button>
+    </div>
+    <div id="chatBox"></div>
+    <div class="live-bottom">
+      <input id="chatInput" maxlength="120" placeholder="Escreve…">
+      <button class="mini-btn" id="btnEmoji">😀</button>
+      <button class="mini-btn" id="btnRose">🌹</button>
+      <button class="mini-btn" id="btnGift">🎁</button>
+      <button class="mini-btn" id="btnShare">↗️</button>
+    </div>
+  </div>
+
+  <div id="giftDrawer" hidden>
+    <div class="drawer-head"><b data-i18n="gifts">Presentes</b><span>💎 <b id="balanceGift">0</b></span>
+      <button class="mini-btn" id="btnRechargeFromGift" data-i18n="recharge">Recarregar</button></div>
+    <div id="giftGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="modalConfirmExit" hidden><div class="sheet">
+  <h3 data-i18n="confirmExitTitle">Confirmar para desligar?</h3>
+  <p class="muted" data-i18n="confirmExitNote">Se não confirmares, continuas em live.</p>
+  <button class="primary" id="btnConfirmExit" data-i18n="confirmExit">Confirmar para desligar</button>
+  <button class="glass-btn" id="btnCancelExit" data-i18n="stayLive">Continuar em live</button>
+</div></div>
+
+<div class="modal" id="modalSummary" hidden><div class="sheet">
+  <img class="logo center" src="/logo.webp" alt="">
+  <h3 data-i18n="liveSummary">Resumo da live</h3>
+  <div class="summary-rows" id="summaryRows"></div>
+  <button class="primary" id="btnSummaryHome" data-i18n="backHome">Voltar à página inicial</button>
+</div></div>
+
+<div class="modal" id="modalWallet" hidden><div class="sheet">
+  <h3>💎 <span data-i18n="wallet">Carteira</span></h3>
+  <p class="muted"><span data-i18n="balance">Saldo</span>: <b id="balanceWallet">0</b> 💎</p>
+  <div class="packs" id="packs"></div>
+  <div class="pay-methods">
+    <button class="pay apple" data-pay="Apple Pay"> Apple Pay</button>
+    <button class="pay" data-pay="Cartão / Banco">💳 <span data-i18n="cardBank">Cartão / Banco</span></button>
+    <button class="pay" data-pay="MB WAY">MB WAY</button>
+    <button class="pay" data-pay="Revolut">Revolut</button>
+    <button class="pay" data-pay="Google Pay">G Pay</button>
+  </div>
+  <p class="muted small" data-i18n="payNote">Pagamentos ainda não ligados: nenhum valor é cobrado nesta versão.</p>
+  <button class="glass-btn" data-close data-i18n="close">Fechar</button>
+</div></div>
+
+<div class="modal" id="modalSettings" hidden><div class="sheet">
+  <h3>⚙️ <span data-i18n="settings">Definições</span></h3>
+  <div class="settings-list">
+    <button data-i18n="privacy">Privacidade</button><button data-i18n="security">Segurança da conta</button>
+    <button data-i18n="notifications">Notificações</button><button data-i18n="language">Idioma (automático)</button>
+    <button data-i18n="liveSettings">Definições de LIVE</button><button data-i18n="blocked">Contas bloqueadas</button>
+  </div>
+  <button class="glass-btn" data-close data-i18n="close">Fechar</button>
+</div></div>
+
+<div class="modal" id="modalRegister" hidden><div class="sheet">
+  <img class="logo center" src="/logo.webp" alt="">
+  <h3 data-i18n="createAccount">Criar conta</h3>
+  <label>Email<input id="regEmail" type="email" autocomplete="email" required></label>
+  <label><span data-i18n="username">Nome de utilizador</span><input id="regUser" maxlength="24"></label>
+  <label><span data-i18n="phoneOptional">Telemóvel (opcional)</span><input id="regPhone" type="tel" autocomplete="tel"></label>
+  <label><span data-i18n="country">País</span><select id="regCountry"></select></label>
+  <button class="primary" id="btnSendCode" data-i18n="sendCode">Enviar código</button>
+  <label><span data-i18n="code">Código de verificação</span><input id="regCode" inputmode="numeric" maxlength="6"></label>
+  <button class="glass-btn" id="btnVerifyCode" data-i18n="verify">Verificar</button>
+  <p class="muted small" id="regMsg"></p>
+  <button class="glass-btn" data-close data-i18n="close">Fechar</button>
+</div></div>
+
+<div class="modal" id="modalShare" hidden><div class="sheet">
+  <h3 data-i18n="share">Partilhar</h3>
+  <div class="settings-list">
+    <button id="shareCopy" data-i18n="copyLink">Copiar link</button>
+    <button data-share="WhatsApp">WhatsApp</button><button data-share="Telegram">Telegram</button>
+    <button data-share="Instagram">Instagram</button><button data-share="SMS">SMS</button>
+  </div>
+  <button class="glass-btn" data-close data-i18n="close">Fechar</button>
+</div></div>
+
+<div id="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

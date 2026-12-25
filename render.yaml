@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: diamond-pro-live
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Segredos: definir no painel do Render, nunca no GitHub/ZIP.
+      - key: EMAIL_WEBHOOK_URL
+        sync: false
+      - key: EMAIL_WEBHOOK_TOKEN
+        sync: false
