@@ -805,3 +805,187 @@ body{background:
    Vídeo inteiro contain centrado, pessoa longe cabeça+ombros,
    fundo desfocado do mesmo stream preenche o ecrã atrás. */
 #camVideo{object-fit:contain!important;object-position:center center;background:transparent}
+
+/* ===== v12: estilo das capturas — preto puro, branco, simples ===== */
+:root{--bg:#000;--text:#fff;--muted:#a8a8a8;--accent:#fe2c55}
+html,body{background:#000!important;color:#fff}
+body::before{display:none!important}
+button{color:#fff}
+.muted{color:#a8a8a8!important}
+/* Topo do feed: LIVE + Comunidade/A seguir/Para Ti + pesquisa */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:8px;
+ padding:calc(env(safe-area-inset-top) + 8px) 12px 6px;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent)}
+.live-mark{display:grid;place-items:center;color:#fff;font-size:1rem;line-height:1;background:none;border:0;padding:2px}
+.live-mark small{font-size:.5rem;font-weight:900;letter-spacing:.08em}
+.feed-tabs{position:static;flex:1;display:flex;justify-content:center;gap:18px;margin:0}
+.feed-tabs button{background:none;border:0;color:rgba(255,255,255,.75);font-size:.92rem;font-weight:700;
+ padding:4px 1px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.feed-tabs button.on{color:#fff;border-bottom:3px solid #fff}
+.search-btn{background:none;border:0;color:#fff;font-size:1.35rem;padding:2px 4px;box-shadow:none}
+/* Ecrãs */
+.screen{height:100dvh;overflow-y:auto;max-width:560px;margin:0 auto;
+ padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 72px);background:#000}
+#screen-home,#screen-friends{padding:0;overflow:hidden;max-width:none;position:relative;background:#000}
+.feed-card{height:100dvh;min-height:100dvh;margin:0;border:0;border-radius:0;background:#000;position:relative}
+.feed-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feed-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.55))}
+.feed-meta{position:absolute;left:12px;right:70px;bottom:calc(env(safe-area-inset-bottom) + 74px);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.feed-meta b{font-size:.95rem}.feed-meta p{margin:4px 0;font-size:.86rem;line-height:1.3}
+.feed-meta small{font-size:.74rem;color:rgba(255,255,255,.9)}
+.feed-actions{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 74px);
+ display:grid;gap:16px;justify-items:center}
+.feed-actions button{background:none;border:0;color:#fff;font-size:1.55rem;padding:0;
+ filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
+.rail-avatar{position:relative;width:44px;height:44px;border-radius:50%!important;
+ background:linear-gradient(135deg,#7b2ff7,#f107a3)!important;display:grid;place-items:center}
+.rail-avatar span{font-size:.78rem;font-weight:900}
+.rail-avatar i{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:17px;height:17px;
+ border-radius:50%;background:#fe2c55;color:#fff;font-size:.8rem;font-style:normal;display:grid;place-items:center}
+/* Amigos = feed com título */
+.friends-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
+ padding:calc(env(safe-area-inset-top) + 8px) 12px 6px;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent)}
+.friends-top h2{flex:1;text-align:center;font-size:1rem;margin:0}
+.friends-avatars{display:flex}.friends-avatars i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+ font-style:normal;font-size:.6rem;font-weight:900;background:#222;border:2px solid #25f4ee}
+.friends-avatars i+i{margin-left:-9px;border-color:#fe2c55}
+.nearby-chip{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 52px);z-index:5;
+ background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+ color:#fff;font-size:.68rem;padding:5px 10px}
+/* Entrada preta limpa */
+#screen-inbox{background:#000}
+.inbox-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.inbox-top span{font-size:1.05rem}
+.inbox-top h2{flex:1;text-align:center;font-size:1rem;margin:0}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}
+.story{text-align:center;font-size:.68rem;color:#fff;flex:0 0 auto;max-width:64px}
+.story .ring{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 5px;
+ background:#1a1a1a;border:3px solid #fe2c55;color:#fff}
+.story .ring span{font-weight:900;font-size:.85rem}
+.story .ring.own{border-color:#333;background:#111}
+.story .ring.own span{color:#25f4ee;font-size:1.3rem}
+.row-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;
+ border-bottom:1px solid rgba(255,255,255,.07);border-radius:0;padding:11px 2px;margin:0;color:#fff}
+.avatar{width:48px;height:48px;border-radius:50%;flex:0 0 48px;display:grid;place-items:center;
+ background:#222;color:#fff;font-weight:900;font-size:.8rem}
+.dp-avatar{background:linear-gradient(135deg,#7b2ff7,#f107a3)}
+.inbox-copy{flex:1;min-width:0;display:grid;gap:2px}
+.inbox-copy b{font-size:.9rem}.inbox-copy small{color:#a8a8a8;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-time{color:#777;font-size:.68rem}
+/* Perfil preto */
+#screen-profile{background:#000;padding-left:0;padding-right:0}
+.cover{height:104px;margin:calc(-1 * (env(safe-area-inset-top) + 14px)) 0 0;border-radius:0;position:relative;
+ display:grid;place-items:center;text-align:center;overflow:hidden;
+ background:linear-gradient(120deg,#2a0a5e,#7b2ff7 55%,#1a0533)}
+.cover span{font-size:clamp(1.9rem,10vw,2.8rem);font-weight:900;letter-spacing:.06em;color:#e9d5ff;
+ text-shadow:0 0 22px rgba(168,85,247,.9)}
+.cover small{letter-spacing:.6em;color:rgba(255,255,255,.75);font-weight:800;font-size:.62rem}
+.cover-tools{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:10px;display:flex;gap:6px}
+.cover-tools .icon-btn{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);border:0;color:#fff;font-size:.85rem}
+.pname{font-size:1.25rem;font-weight:900;margin:14px 14px 0}
+.gold-badge{font-size:.72rem;background:#f5c542;color:#000;border-radius:999px;padding:2px 7px;vertical-align:middle}
+.handle{color:#a8a8a8;font-size:.85rem;margin:2px 14px 0}
+.stats{display:flex;gap:34px;margin:16px 14px 0;text-align:left}
+.stats div{background:none;border:0;padding:0;display:grid;gap:1px}
+.stats b{font-size:1.05rem}.stats span{color:#a8a8a8;font-size:.76rem}
+.bio{margin:14px;font-size:.86rem;line-height:1.45;color:#eee}
+.profile-actions{display:flex;gap:8px;margin:0 14px;align-items:center}
+.edit-profile,.diamond-pill,.start-live-battle{border:1px solid rgba(255,255,255,.25);background:#1a1a1a;color:#fff;
+ border-radius:8px;padding:8px 14px;font-size:.82rem;font-weight:700}
+.start-live-battle{background:#fe2c55;border-color:#fe2c55}
+.highlights{display:flex;gap:18px;overflow-x:auto;padding:18px 14px 6px;scrollbar-width:none}
+.highlight{text-align:center;font-size:.66rem;color:#ddd;flex:0 0 auto}
+.highlight span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 5px;
+ background:#111;border:1px solid rgba(255,255,255,.35);font-size:1rem;font-weight:900}
+.profile-tabs{display:flex;justify-content:space-around;border-top:1px solid rgba(255,255,255,.12);
+ margin-top:12px;padding:9px 0;color:#888;font-size:1.05rem}
+.profile-tabs .on{color:#fff;border-bottom:2px solid #fff;padding-bottom:5px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0}
+.post-tile{aspect-ratio:3/4;overflow:hidden;background:#111;border-radius:0}
+.post-tile img{width:100%;height:100%;object-fit:cover;display:block}
+/* Barra inferior preta fixa, sem pill */
+#bottomNav{position:fixed;left:0;right:0;bottom:0;transform:none;width:100%;z-index:40;
+ display:flex;justify-content:space-around;align-items:flex-start;background:#000;
+ border-top:1px solid rgba(255,255,255,.1);border-radius:0;box-shadow:none;
+ padding:7px 4px calc(env(safe-area-inset-bottom) + 6px)}
+#bottomNav button{display:grid;place-items:center;gap:2px;background:none;border:0;color:#fff;
+ min-width:58px;padding:0}
+#bottomNav button .nav-ico{font-size:1.25rem;line-height:1;background:none;box-shadow:none;width:auto;height:auto}
+#bottomNav button small{font-size:.62rem;color:#fff}
+#bottomNav button.on{color:#fff}
+#bottomNav .plus{align-self:center}
+#bottomNav .plus .plus-ico{display:grid;place-items:center;width:46px;height:31px;border-radius:9px;
+ background:#fff;color:#000;font-size:1.35rem;font-weight:900;line-height:1;
+ box-shadow:-4px 0 0 #25f4ee,4px 0 0 #fe2c55}
+/* Recarga integrada: barra igual, resto mantém exemplo escuro premium */
+.recharge-bottom-nav{background:#000;border-top:1px solid rgba(255,255,255,.1)}
+.recharge-create span{background:#fff!important;color:#000!important;box-shadow:-4px 0 0 #25f4ee,4px 0 0 #fe2c55}
+/* Folhas/modais pretas simples */
+.sheet{background:#111!important;color:#fff;border:1px solid rgba(255,255,255,.14)}
+.glass-btn{background:#222!important;color:#fff;border:1px solid rgba(255,255,255,.18)}
+.settings-list button{background:#1a1a1a!important;color:#fff;border:1px solid rgba(255,255,255,.1)}
+input,select{background:#1a1a1a!important;color:#fff;border:1px solid rgba(255,255,255,.2)}
+
+/* ===== v13: câmara/pré-live como capturas dele ===== */
+#cameraStage{background:#000}
+#btnBack{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:14px;z-index:75;
+ background:none;border:0;color:#fff;font-size:1.7rem;font-weight:300;line-height:1;padding:4px;
+ text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#camTopPill{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);
+ z-index:75;background:rgba(60,60,60,.72);border:0;border-radius:999px;color:#fff;
+ font-size:.88rem;font-weight:800;padding:10px 18px;white-space:nowrap;max-width:72vw}
+#micBadge{top:calc(env(safe-area-inset-top) + 58px);right:auto;left:50%;transform:translateX(-50%);
+ background:rgba(0,0,0,.45);border:0;color:#fff;font-size:.62rem;padding:3px 9px}
+#camRail{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 64px);z-index:75;
+ display:grid;gap:22px;justify-items:center}
+#camRail[hidden]{display:none!important}
+#camRail button{background:none;border:0;color:#fff;font-size:1.55rem;line-height:1;padding:2px;
+ text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.cam-panel{background:none!important;border:0;box-shadow:none;backdrop-filter:none;
+ padding:0 0 calc(env(safe-area-inset-bottom) + 8px);gap:10px}
+/* Durações + bola vermelha grande */
+.durations{display:flex;justify-content:center;gap:26px;align-items:center}
+.durations button{background:none;border:0;color:#fff;font-size:.92rem;font-weight:800;padding:6px 12px;
+ text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.durations button.on{background:#fff;color:#000;border-radius:999px;text-shadow:none}
+.record-row{display:flex;justify-content:center;align-items:center;gap:26px}
+.effect-dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+ background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);font-size:1.05rem}
+#btnRecord{width:82px;height:82px;border-radius:50%;background:#fe2c55;border:5px solid #fff;
+ box-shadow:0 0 0 2px rgba(0,0,0,.35);flex:0 0 82px;padding:0}
+#btnRecord.recording{border-radius:24px;transform:scale(.92)}
+/* Modos fundo preto */
+.create-modes{display:flex;justify-content:center;gap:34px;background:#000;
+ margin:4px -10px calc(-1 * (env(safe-area-inset-bottom) + 8px));
+ padding:14px 10px calc(env(safe-area-inset-bottom) + 14px)}
+.create-modes button{background:none;border:0;color:#8a8a8a;font-size:.86rem;font-weight:900;letter-spacing:.04em;padding:2px}
+.create-modes button.on{color:#fff}
+.create-modes button[data-mode="criar"]{background:linear-gradient(90deg,#f5c542,#fe2c55,#25f4ee);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+/* Pré-live ferramentas brancas em linha */
+.prelive-tools{display:flex;justify-content:space-between;gap:4px;padding:0 8px}
+.prelive-tools button{background:none;border:0;color:#fff;display:grid;place-items:center;gap:5px;
+ font-size:.68rem;font-weight:700;padding:2px;min-width:0;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.prelive-tools button span{font-size:1.65rem;line-height:1}
+.prelive-tools button small{white-space:nowrap}
+.prelive-card{background:rgba(35,35,35,.78);border-radius:16px;margin:2px 12px 0;padding:14px 14px 16px;
+ display:grid;gap:14px}
+.prelive-inputs{display:flex;align-items:center;gap:10px}
+.prelive-inputs img{width:34px;height:34px;border-radius:8px;object-fit:cover;flex:0 0 34px}
+.prelive-inputs input{flex:1;min-width:0;background:none!important;border:0!important;color:#fff;
+ font-size:.92rem;padding:6px 0}
+.prelive-inputs input::placeholder{color:rgba(255,255,255,.65)}
+#liveGoal{flex:0 1 38%;border-left:1px solid rgba(255,255,255,.25)!important;padding-left:10px}
+#btnStartLive{background:#fe2c55!important;border:0;border-radius:999px;color:#fff;
+ font-size:1rem;font-weight:900;padding:15px;width:100%}
+/* Reunião no mesmo cartão escuro */
+.meeting-toggle{display:flex;justify-content:center;gap:10px}
+.meeting-toggle button{background:rgba(35,35,35,.8);border:1px solid rgba(255,255,255,.25);
+ color:#fff;border-radius:999px;padding:9px 22px;font-weight:800}
+.meeting-toggle button.on{background:#fe2c55;border-color:#fe2c55}
+.meet-note{text-align:center;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);margin:0;font-size:.82rem}
+#btnEnterMeeting{background:#fe2c55;border:0;border-radius:999px;color:#fff;font-weight:900;
+ padding:13px;margin:0 12px}
+@media (max-width:380px){
+ .create-modes{gap:20px}.prelive-tools button{font-size:.6rem}
+ .effect-dot{width:42px;height:42px}.record-row{gap:16px}
+}

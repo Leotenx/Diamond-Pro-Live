@@ -6,7 +6,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- Idioma pelo navegador ---------- */
 const I18N = {
-  pt:{home:'Início',friends:'Amigos',inbox:'Entrada',profile:'Perfil',forYou:'Para Ti',following:'A seguir',
+  pt:{home:'Início',friends:'Amigos',inbox:'C. de entrada',profile:'Perfil',forYou:'Para Ti',following:'A seguir',
     followers:'Seguidores',likes:'Gostos',camera:'CÂMARA',create:'CRIAR',meeting:'REUNIÃO',photo:'FOTO',
     flip:'Inverter',enhance:'Melhorar',effects:'Efeitos',settings:'Definições',multiGuests:'Multiconvidados',
     startLive:'Iniciar uma LIVE',battle:'Batalha',gifts:'Presentes',recharge:'Recarregar',open:'Aberto',
@@ -42,7 +42,7 @@ const I18N = {
     share:'Share',copyLink:'Copy link',getVerified:'Verified badge',
     nearbyNote:'No map. Nearby people only appear with your location permission.',
     allowNearby:'Allow nearby people'},
-  es:{home:'Inicio',friends:'Amigos',inbox:'Entrada',profile:'Perfil',forYou:'Para Ti',following:'Siguiendo',
+  es:{home:'Inicio',friends:'Amigos',inbox:'C. de entrada',profile:'Perfil',forYou:'Para Ti',following:'Siguiendo',
     followers:'Seguidores',likes:'Me gusta',camera:'CÁMARA',create:'CREAR',meeting:'REUNIÓN',photo:'FOTO',
     flip:'Invertir',enhance:'Mejorar',effects:'Efectos',settings:'Ajustes',multiGuests:'Multiinvitados',
     startLive:'Iniciar un LIVE',battle:'Batalla',gifts:'Regalos',recharge:'Recargar',open:'Abierto',
@@ -95,7 +95,7 @@ const state = { balance: 0, live: null, stream: null, facing: 'user', mode: 'cam
   battle: false, meetingPrivate: false, enhance: false };
 
 function renderBalance() {
-  ['#balanceTop', '#balanceGift', '#balanceProfile'].forEach(s => $(s).textContent = state.balance);
+  ['#balanceGift', '#balanceProfile'].forEach(s => { const el=$(s); if(el) el.textContent = state.balance; });
   $('#balanceWallet').textContent = state.balance.toLocaleString('pt-PT');
 }
 
@@ -103,8 +103,8 @@ function renderBalance() {
 $$('#bottomNav [data-screen]').forEach(btn => btn.onclick = () => {
   $$('#bottomNav [data-screen]').forEach(b => b.classList.toggle('on', b === btn));
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + btn.dataset.screen));
-  /* Perfil tem a sua própria capa: sem cabeçalho global por cima dela */
-  $('#topbar').style.display = btn.dataset.screen === 'profile' ? 'none' : '';
+  /* Topo LIVE/Comunidade/A seguir/Para Ti só no feed. */
+  $('#topbar').style.display = btn.dataset.screen === 'home' ? '' : 'none';
 });
 
 /* ---------- Feed / histórias / amigos / entrada: conteúdo DIAMOND PRO LIVE ---------- */
@@ -112,37 +112,36 @@ const INITIAL_STORIES = [['+', 'A tua story', 'own'], ['DP', 'DIAMOND…', ''], 
   ['●', 'LIVE', ''], ['⚔', 'Batalhas', ''], ['🎁', 'Presentes', '']];
 const storyHtml = INITIAL_STORIES.map(([ini, name, cls]) =>
   `<div class="story"><div class="ring ${cls}"><span>${ini}</span></div>${name}</div>`).join('');
-$('#stories').innerHTML = storyHtml;
 $('#inboxStories').innerHTML = storyHtml;
-$('#feed').innerHTML = `
+$('#highlights').innerHTML = [['+','Novo'],['◆','DIAMOND'],['●','LIVE'],['⚔','Batalhas'],['🎁','Presentes']]
+  .map(([ini,name])=>`<div class="highlight"><span>${ini}</span>${name}</div>`).join('');
+const feedCard = caption => `
   <article class="feed-card"><img class="feed-photo" src="/feed.webp" alt="Lisboa à noite com elétrico amarelo"><div class="feed-shade" aria-hidden="true"></div>
-    <div class="feed-meta"><b>DIAMOND PRO LIVE</b> <span class="handle-light">@diamondprolive</span>
-    <p>Lisboa 2027: o elétrico passa e a cidade brilha.<br>Segue para veres a próxima rua ✨</p>
+    <div class="feed-meta"><b>DIAMOND PRO LIVE</b>
+    <p>${caption}</p>
     <small>♪ som original · @diamondprolive</small></div>
     <div class="feed-actions">
     <button class="rail-avatar" data-act="follow"><span>DP</span><i>+</i></button>
-    <button data-act="like">🤍<small>Gostos</small></button>
-    <button data-act="comment">💬<small>Live</small></button>
-    <button data-act="save">🔖<small>Guardar</small></button>
-    <button class="rail-gift" data-act="gift">🎁</button></div>
+    <button data-act="like">🤍</button>
+    <button data-act="comment">💬</button>
+    <button data-act="save">🔖</button>
+    <button data-act="share">↗</button></div>
   </article>`;
+$('#feed').innerHTML = feedCard('Lisboa 2027: o elétrico passa e a cidade brilha ✨');
+$('#friendsFeed').innerHTML = feedCard('Amigos na DIAMOND PRO LIVE 💎');
 let feedLiked = false;
-$$('#feed [data-act]').forEach(b => b.onclick = () => {
+$$('#feed [data-act], #friendsFeed [data-act]').forEach(b => b.onclick = () => {
   if (b.dataset.act === 'share') openModal('#modalShare');
   else if (b.dataset.act === 'like') { feedLiked = !feedLiked; b.firstChild.textContent = feedLiked ? '❤️' : '🤍'; }
-  else if (b.dataset.act === 'gift') openCreate('live');
   else toast('💎 DIAMOND PRO LIVE');
 });
-$$('.feed-tabs button').forEach(b => b.onclick = () => {
-  if (b.id === 'btnLiveTab') { openCreate('live'); return; }
-  $$('.feed-tabs button').forEach(x => x.classList.toggle('on', x === b));
-});
-$('#btnSearch').onclick = () => toast('⌕ DIAMOND PRO LIVE');
-$('#friendsList').innerHTML = [['DP','DIAMOND PRO LIVE 👑✓','@diamondprolive','dp-avatar'],
-  ['LX','Lisboa','Conteúdo DIAMOND PRO LIVE',''],['●','Lives','Conteúdo DIAMOND PRO LIVE',''],
-  ['⚔','Batalhas','Conteúdo DIAMOND PRO LIVE','']].map(([ini,name,handle,cls]) =>
-  `<div class="row-card friend-row"><div class="avatar ${cls}">${ini}</div>
-   <div><b>${name}</b><div class="muted">${handle}</div></div><span class="friend-dot"></span></div>`).join('');
+$$('.feed-tabs button').forEach(b => b.onclick = () =>
+  $$('.feed-tabs button').forEach(x => x.classList.toggle('on', x === b)));
+$('#btnLiveTab').onclick = () => openCreate('live');
+const searchToast = () => toast('⌕ DIAMOND PRO LIVE');
+$('#btnSearch').onclick = searchToast;
+$('#btnSearchFriends').onclick = searchToast;
+$('#btnSearchInbox').onclick = searchToast;
 const INITIAL_INBOX = [
   ['DP','DIAMOND PRO LIVE','Bem-vindo à DIAMOND PRO LIVE 💎','agora','dp-avatar'],
   ['LX','Lisboa','Novo conteúdo de Lisboa ✨','hoje',''],
@@ -159,25 +158,14 @@ $('#inboxList').innerHTML = INITIAL_INBOX.map(([ini,name,preview,time,cls]) =>
 $$('#inboxList .inbox-row').forEach((row,i)=>row.onclick=()=>{
   if(i===INITIAL_INBOX.length) openModal('#modalRegister'); else toast('💬 DIAMOND PRO LIVE');
 });
-$('#posts').innerHTML = `<div class="post-tile"><img src="/feed.webp" alt=""><span>Lisboa</span></div>
-  <div class="post-tile post-logo"><img src="/logo.webp" alt=""><span>DIAMOND</span></div>
-  <div class="post-tile"><img src="/feed.webp" alt=""><span>Live</span></div>`;
+$('#posts').innerHTML = ['/feed.webp','/logo.webp','/feed.webp','/logo.webp','/feed.webp','/logo.webp']
+  .map(src=>`<div class="post-tile"><img src="${src}" alt=""></div>`).join('');
 $('#btnNearby').onclick = () => {
   if (!navigator.geolocation) return toast('📍 ✕');
   navigator.geolocation.getCurrentPosition(
     () => toast('📍 ✔'), () => toast('📍 ✕'), { timeout: 8000 });
 };
 
-/* ---------- Perfil: cores de tema ---------- */
-const THEMES = ['#8b3dff', '#2e9bff', '#f5c542', '#ff2e8f', '#00d2a8', '#ff6b35'];
-$('#themeRow').innerHTML = THEMES.map((c, i) =>
-  `<button class="theme-dot${i === 0 ? ' on' : ''}" data-c="${c}" style="background:${c}" aria-label="Tema"></button>`).join('');
-$$('.theme-dot').forEach(d => d.onclick = () => {
-  $$('.theme-dot').forEach(x => x.classList.toggle('on', x === d));
-  document.documentElement.style.setProperty('--accent', d.dataset.c);
-  $('#profileCover').style.background = `linear-gradient(120deg, ${d.dataset.c}, #2a0a5e)`;
-});
-$('#btnVerified').onclick = () => toast('✔ 15 € — ' + T.payNote);
 $('#btnVerifiedSettings').onclick = () => toast('✔ 15 € — ' + T.payNote);
 $('#btnRegisterSettings').onclick = () => { closeModal('#modalSettings'); openModal('#modalRegister'); };
 $$('#modalSettings .settings-list button:not([id])').forEach(button =>
@@ -187,13 +175,11 @@ $$('#modalSettings .settings-list button:not([id])').forEach(button =>
 function openModal(s) { $(s).hidden = false; }
 function closeModal(s) { $(s).hidden = true; }
 $$('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').hidden = true);
-$('#btnWallet').onclick = $('#btnWalletTop').onclick = $('#btnWalletProfile').onclick = () => openModal('#modalWallet');
+$('#btnWallet').onclick = $('#btnWalletProfile').onclick = () => openModal('#modalWallet');
 $('#btnSettings').onclick = $('#btnMenu').onclick = () => openModal('#modalSettings');
 $('#btnEditProfile').onclick = () => openModal('#modalRegister');
 $('#btnStartBattle').onclick = () => openCreate('live');
-$('#btnLogout').onclick = () => toast('DIAMOND PRO LIVE · 2027');
 $('#btnSettings').onclick = () => openModal('#modalSettings');
-$('#btnRegister').onclick = () => openModal('#modalRegister');
 $('#shareCopy').onclick = async () => {
   try { await navigator.clipboard.writeText(location.href); toast('🔗 ✔'); }
   catch { toast(location.href); }
@@ -417,7 +403,7 @@ function closeCreate() {
   $('#bottomNav').style.display = '';       // só volta com a seta de voltar
   /* Perfil tem capa própria: o cabeçalho global continua escondido. */
   $('#topbar').style.display =
-    $('#screen-profile').classList.contains('active') ? 'none' : '';
+    $('#screen-home').classList.contains('active') ? '' : 'none';
   state.live = null; state.battle = false;
   $('#battlePane').hidden = true; $('#giftDrawer').hidden = true;
 }
@@ -438,6 +424,11 @@ function setMode(mode) {
   $('#meetingGrid').hidden = mode !== 'reuniao';
   if (mode === 'reuniao') renderMeeting();
   $$('.create-modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  const pill = $('#camTopPill');
+  pill.hidden = false;
+  pill.textContent = mode === 'live' ? '💰 Recompensas de LIVE pro'
+    : mode === 'reuniao' ? '👥 Reunião' : '♪ Adicionar som';
+  $('#camRail').hidden = !(mode === 'camera' || mode === 'criar');
 }
 $$('.create-modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 $$('.durations button').forEach(b => b.onclick = () =>
@@ -448,6 +439,14 @@ $('#btnRecord').onclick = e => {
 };
 
 /* ---------- Pré-live ---------- */
+$('#camTopPill').onclick = () => toast($('#camTopPill').textContent.trim());
+$('#railFlip').onclick = () => $('#toolFlip').click();
+$('#railEnhance').onclick = () => $('#toolEnhance').click();
+$('#railGuests').onclick = () => setMode('reuniao');
+$('#railTimer').onclick = () => toast('◷ 60 s');
+$('#railGrid').onclick = () => toast('▦ DIAMOND PRO LIVE');
+$('#railText').onclick = () => toast('▭ Texto');
+$('#railMore').onclick = () => openModal('#modalSettings');
 $('#toolFlip').onclick = async () => {
   state.facing = state.facing === 'user' ? 'environment' : 'user';
   try { await startCamera(); } catch { toast('📷 ✕'); }
@@ -480,6 +479,7 @@ $('#btnStartLive').onclick = () => {
   $('#panelCreate').hidden = true; $('#panelMeeting').hidden = true;
   $('#meetingGrid').hidden = true; $('#giftDrawer').hidden = true;
   $('#panelPreLive').hidden = true;
+  $('#camTopPill').hidden = true; $('#camRail').hidden = true;
   $('#panelLive').hidden = false;
   $('#chatBox').innerHTML = '';
   $('#liveLikes').textContent = '0'; $('#liveViewers').textContent = '0';

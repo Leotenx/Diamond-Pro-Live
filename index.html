@@ -4,35 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>DIAMOND PRO LIVE</title>
-<meta name="theme-color" content="#07071a">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/logo.webp">
-<link rel="stylesheet" href="/styles.css?v=11">
+<link rel="stylesheet" href="/styles.css?v=13">
 </head>
 <body>
 
 <header id="topbar">
-  <img class="logo" src="/logo.webp" alt="DIAMOND PRO LIVE">
-  <div class="brand"><span class="b-diamond">DIAMOND</span> <span class="b-pro">PRO</span> <span class="b-live">LIVE</span></div>
+  <button class="live-mark" id="btnLiveTab" aria-label="LIVE">▣<small>LIVE</small></button>
+  <nav class="feed-tabs" aria-label="Feed">
+    <button data-feed-tab="community">Comunidade</button>
+    <button data-feed-tab="following" data-i18n="following">A seguir</button>
+    <button data-feed-tab="forYou" class="on" data-i18n="forYou">Para Ti</button>
+  </nav>
   <button class="icon-btn search-btn" id="btnSearch" aria-label="Pesquisar">⌕</button>
-  <button class="icon-btn wallet-pill" id="btnWalletTop" aria-label="Carteira">💎 <b id="balanceTop">0</b></button>
 </header>
 
 <main id="screens">
   <section class="screen active" id="screen-home">
     <div id="feed"></div>
-    <div class="feed-tabs"><button data-i18n="following">A seguir</button><button class="on" data-i18n="forYou">Para Ti</button><button class="live-tab" id="btnLiveTab">● LIVE</button></div>
-    <div class="stories" id="stories"></div>
   </section>
 
   <section class="screen" id="screen-friends">
-    <h2 data-i18n="friends">Amigos</h2>
-    <p class="muted" data-i18n="nearbyNote">Sem mapa. Pessoas perto só aparecem com a tua permissão de localização.</p>
-    <button class="glass-btn" id="btnNearby" data-i18n="allowNearby">Permitir pessoas perto</button>
-    <div id="friendsList"></div>
+    <div id="friendsFeed"></div>
+    <div class="friends-top"><span class="friends-avatars" aria-hidden="true"><i>DP</i><i>◆</i></span>
+      <h2 data-i18n="friends">Amigos</h2>
+      <button class="icon-btn search-btn" id="btnSearchFriends" aria-label="Pesquisar">⌕</button></div>
+    <button class="nearby-chip" id="btnNearby" data-i18n="allowNearby">Permitir pessoas perto</button>
   </section>
 
   <section class="screen" id="screen-inbox">
-    <h2 data-i18n="inbox">Entrada</h2>
+    <div class="inbox-top"><span aria-hidden="true">♟＋</span><h2 data-i18n="inbox">C. de entrada</h2>
+      <button class="icon-btn search-btn" id="btnSearchInbox" aria-label="Pesquisar">⌕</button></div>
     <div class="stories inbox-stories" id="inboxStories"></div>
     <div id="inboxList"></div>
   </section>
@@ -41,45 +44,36 @@
     <div class="cover" id="profileCover">
       <span>DIAMOND</span><small>P R O&nbsp;&nbsp;L I V E</small>
       <div class="cover-tools">
-        <button class="icon-btn small" id="btnWallet" aria-label="Carteira">▣</button>
+        <button class="icon-btn small" id="btnWallet" aria-label="Carteira">💎</button>
         <button class="icon-btn small" id="btnSettings" aria-label="Definições">⚙</button>
         <button class="icon-btn small" id="btnMenu" aria-label="Menu">☰</button>
       </div>
     </div>
-    <div class="profile-head">
-      <div class="avatar big dp-avatar" aria-hidden="true">DP</div>
-      <div class="profile-actions">
-        <button class="diamond-pill" id="btnWalletProfile">💎 <b id="balanceProfile">0</b></button>
-        <button class="edit-profile" id="btnEditProfile">Editar perfil</button>
-      </div>
-    </div>
     <div class="pname">DIAMOND PRO LIVE <span class="gold-badge">👑✓</span></div>
     <div class="handle">@diamondprolive</div>
-    <div class="owner-band">👑 DONO DA DIAMOND PRO LIVE · Selo verificado ✓</div>
     <div class="stats">
-      <div><span data-i18n="following">A seguir</span><b>2</b></div>
-      <div><span data-i18n="followers">Seguidores</span><b>0</b></div>
-      <div><span data-i18n="likes">Gostos</span><b>0</b></div>
-      <div><span>Posts</span><b>0</b></div>
+      <div><b>2</b><span data-i18n="following">A seguir</span></div>
+      <div><b>0</b><span data-i18n="followers">Seguidores</span></div>
+      <div><b>0</b><span data-i18n="likes">Gostos</span></div>
     </div>
-    <button class="start-live-battle" id="btnStartBattle">((•))&nbsp; Começar live / batalha</button>
-    <h3 class="posts-title">✨ Posts</h3>
-    <p class="muted posts-empty">Ainda sem posts. Publica o primeiro em Criar.</p>
+    <p class="bio">Lives, batalhas e presentes 💎<br>Entra na DIAMOND PRO LIVE</p>
+    <div class="profile-actions">
+      <button class="edit-profile" id="btnEditProfile">Editar perfil</button>
+      <button class="diamond-pill" id="btnWalletProfile">💎 <b id="balanceProfile">0</b></button>
+      <button class="start-live-battle" id="btnStartBattle">● LIVE</button>
+    </div>
+    <div class="highlights" id="highlights"></div>
+    <div class="profile-tabs" aria-hidden="true"><span class="on">▦</span><span>♡</span><span>🔖</span></div>
     <div class="posts" id="posts"></div>
-    <div class="theme-row" id="themeRow" aria-label="Cores do tema"></div>
-    <button class="glass-btn profile-extra" id="btnVerified">✔ <span data-i18n="getVerified">Selo verificado</span> — 15 €</button>
-    <button class="glass-btn profile-extra" id="btnRegister" data-i18n="createAccount">Criar conta</button>
-    <button class="logout-btn" id="btnLogout">Terminar sessão</button>
-    <div class="profile-footer">👑 DIAMOND PRO LIVE · 2027 🚀</div>
   </section>
 </main>
 
 <nav id="bottomNav">
   <button data-screen="home" class="on"><span class="nav-ico">⌂</span><small data-i18n="home">Início</small></button>
-  <button data-screen="friends"><span class="nav-ico">👥</span><small data-i18n="friends">Amigos</small></button>
-  <button id="btnCreate" class="plus" aria-label="Criar"><span class="nav-ico plus-ico">+</span><small>Criar</small></button>
-  <button data-screen="inbox"><span class="nav-ico">✉</span><small data-i18n="inbox">Entrada</small></button>
-  <button data-screen="profile"><span class="nav-ico">👤</span><small data-i18n="profile">Perfil</small></button>
+  <button data-screen="friends"><span class="nav-ico">♟♟</span><small data-i18n="friends">Amigos</small></button>
+  <button id="btnCreate" class="plus" aria-label="Criar"><span class="nav-ico plus-ico">+</span></button>
+  <button data-screen="inbox"><span class="nav-ico">▭</span><small data-i18n="inbox">C. de entrada</small></button>
+  <button data-screen="profile"><span class="nav-ico">○</span><small data-i18n="profile">Perfil</small></button>
 </nav>
 
 <div id="cameraStage" hidden>
@@ -93,7 +87,17 @@
   <div id="giftFx" aria-hidden="true"></div>
   <div id="heartLayer" aria-hidden="true"></div>
 
-  <button id="btnBack" aria-label="Voltar atrás">‹</button>
+  <button id="btnBack" aria-label="Fechar">✕</button>
+  <button id="camTopPill" type="button">♪ Adicionar som</button>
+  <div id="camRail">
+    <button id="railFlip" aria-label="Inverter câmara">⟳</button>
+    <button id="railEnhance" aria-label="Melhorar">✦</button>
+    <button id="railTimer" aria-label="Temporizador">◷</button>
+    <button id="railGrid" aria-label="Grelha">▦</button>
+    <button id="railGuests" aria-label="Multiconvidados">♟✓</button>
+    <button id="railText" aria-label="Texto">▭</button>
+    <button id="railMore" aria-label="Mais">⌄</button>
+  </div>
   <div id="camWarn" hidden></div>
   <div id="micBadge" hidden>🎙️ <span data-i18n="micOn">microfone ligado</span></div>
 
@@ -102,7 +106,9 @@
       <button data-dur="10min">10 min</button><button data-dur="60s" class="on">60 s</button>
       <button data-dur="15s">15 s</button><button data-dur="foto" data-i18n="photo">FOTO</button>
     </div>
-    <button id="btnRecord" aria-label="Gravar"></button>
+    <div class="record-row"><span class="effect-dot">◆</span><span class="effect-dot">✨</span>
+      <button id="btnRecord" aria-label="Gravar"></button>
+      <span class="effect-dot">💎</span><span class="effect-dot">●</span></div>
     <div class="create-modes">
       <button data-mode="camera" class="on" data-i18n="camera">CÂMARA</button>
       <button data-mode="criar" data-i18n="create">CRIAR</button>
@@ -113,15 +119,18 @@
 
   <div class="cam-panel" id="panelPreLive" hidden>
     <div class="prelive-tools">
-      <button id="toolFlip"><span>🔄</span><small data-i18n="flip">Inverter</small></button>
-      <button id="toolEnhance"><span>✨</span><small data-i18n="enhance">Melhorar</small></button>
-      <button id="toolEffects"><span>💎</span><small data-i18n="effects">Efeitos</small></button>
-      <button id="toolSettings"><span>⚙️</span><small data-i18n="settings">Definições</small></button>
-      <button id="toolGuests"><span>👥</span><small data-i18n="multiGuests">Multiconvidados</small></button>
+      <button id="toolFlip"><span>⟳</span><small data-i18n="flip">Inverter</small></button>
+      <button id="toolEnhance"><span>✎</span><small data-i18n="enhance">Melhorar</small></button>
+      <button id="toolEffects"><span>✨</span><small data-i18n="effects">Efeitos</small></button>
+      <button id="toolSettings"><span>⚙</span><small data-i18n="settings">Definições</small></button>
+      <button id="toolGuests"><span>▦</span><small data-i18n="multiGuests">Multiconvidados</small></button>
     </div>
-    <input id="liveTitle" maxlength="60" placeholder="Adiciona um título">
-    <input id="liveGoal" maxlength="60" placeholder="🎯 Objetivo da LIVE">
-    <button id="btnStartLive" data-i18n="startLive">Iniciar uma LIVE</button>
+    <div class="prelive-card">
+      <div class="prelive-inputs"><img src="/logo.webp" alt="">
+        <input id="liveTitle" maxlength="60" placeholder="Adiciona um título">
+        <input id="liveGoal" maxlength="60" placeholder="🎯 Objetivo da LIVE"></div>
+      <button id="btnStartLive" data-i18n="startLive">Iniciar uma LIVE</button>
+    </div>
     <div class="create-modes">
       <button data-mode="camera" data-i18n="camera">CÂMARA</button>
       <button data-mode="criar" data-i18n="create">CRIAR</button>
@@ -233,10 +242,10 @@
 
     <nav class="recharge-bottom-nav" aria-label="Navegação principal">
       <button data-recharge-nav="home"><span>⌂</span><small>Início</small></button>
-      <button data-recharge-nav="friends"><span>👥</span><small>Amigos</small></button>
+      <button data-recharge-nav="friends"><span>♟♟</span><small>Amigos</small></button>
       <button data-recharge-nav="create" class="recharge-create"><span>+</span><small>Criar</small></button>
-      <button data-recharge-nav="inbox"><span>▭</span><small>Entrada</small></button>
-      <button data-recharge-nav="profile"><span>👤</span><small>Perfil</small></button>
+      <button data-recharge-nav="inbox"><span>▭</span><small>C. de entrada</small></button>
+      <button data-recharge-nav="profile"><span>○</span><small>Perfil</small></button>
     </nav>
   </div>
 </div>
@@ -276,6 +285,6 @@
 </div></div>
 
 <div id="toast" hidden></div>
-<script src="/app.js?v=11"></script>
+<script src="/app.js?v=13"></script>
 </body>
 </html>
