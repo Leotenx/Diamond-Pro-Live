@@ -95,7 +95,8 @@ const state = { balance: 0, live: null, stream: null, facing: 'user', mode: 'cam
   battle: false, meetingPrivate: false, enhance: false };
 
 function renderBalance() {
-  ['#balanceTop', '#balanceWallet', '#balanceGift', '#balanceProfile'].forEach(s => $(s).textContent = state.balance);
+  ['#balanceTop', '#balanceGift', '#balanceProfile'].forEach(s => $(s).textContent = state.balance);
+  $('#balanceWallet').textContent = state.balance.toLocaleString('pt-PT');
 }
 
 /* ---------- Navegação principal ---------- */
@@ -178,6 +179,8 @@ $$('.theme-dot').forEach(d => d.onclick = () => {
 $('#btnVerified').onclick = () => toast('✔ 15 € — ' + T.payNote);
 $('#btnVerifiedSettings').onclick = () => toast('✔ 15 € — ' + T.payNote);
 $('#btnRegisterSettings').onclick = () => { closeModal('#modalSettings'); openModal('#modalRegister'); };
+$$('#modalSettings .settings-list button:not([id])').forEach(button =>
+  button.onclick = () => toast('⚙️ ' + button.textContent.trim()));
 
 /* ---------- Modais ---------- */
 function openModal(s) { $(s).hidden = false; }
@@ -196,12 +199,66 @@ $('#shareCopy').onclick = async () => {
 };
 $$('[data-share]').forEach(b => b.onclick = () => toast(b.dataset.share + ' ↗️'));
 
-/* ---------- Carteira / recarga (só UI, sem pagamentos reais) ---------- */
-const PACKS = [[10, '0,50 €'], [50, '0,90 €'], [200, '3,49 €'], [500, '8,49 €'], [1000, '16,49 €'], [5000, '79,99 €']];
-$('#packs').innerHTML = PACKS.map(([d, p], i) =>
-  `<button class="pack${i === 1 ? ' on' : ''}"><b>💎 ${d}</b><small>${p}</small></button>`).join('');
-$$('.pack').forEach(p => p.onclick = () => $$('.pack').forEach(x => x.classList.toggle('on', x === p)));
-$$('.pay').forEach(p => p.onclick = () => toast(p.dataset.pay + ' — ' + T.payNote));
+/* ---------- Recarga igual ao exemplo (só UI, sem pagamentos reais) ---------- */
+const PACKS = [
+  { diamonds: 10, price: '0,50 €', badge: '', gems: '💎💎' },
+  { diamonds: 50, price: '0,90 €', badge: '+10%', gems: '💎💎💎' },
+  { diamonds: 500, price: '4,99 €', badge: '★ MAIS ESCOLHIDO', gems: '💎💎💎💎' },
+  { diamonds: 1000, price: '9,99 €', badge: 'POUPANÇA EXTRA', gems: '💎💎💎💎💎' }
+];
+let selectedPack = PACKS[2];
+function selectPack(pack, button) {
+  selectedPack = pack;
+  $$('.pack').forEach(x => {
+    const on = x === button;
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-pressed', String(on));
+  });
+  $('#btnCustomPack').classList.toggle('on', !button);
+}
+$('#packs').innerHTML = PACKS.map((pack, i) => `
+  <button class="pack${i === 2 ? ' on' : ''}" data-pack="${i}" aria-pressed="${i === 2}"
+    aria-label="${pack.diamonds.toLocaleString('pt-PT')} diamantes por ${pack.price}">
+    ${pack.badge ? `<span class="pack-badge">${pack.badge}</span>` : ''}
+    <span class="pack-gems" aria-hidden="true">${pack.gems}</span>
+    <span class="pack-copy"><b>${pack.diamonds.toLocaleString('pt-PT')}</b><small>diamantes</small>
+      <span class="pack-price">${pack.price}</span></span>
+  </button>`).join('');
+$$('.pack').forEach(button => button.onclick = () => selectPack(PACKS[+button.dataset.pack], button));
+
+$('#btnCustomPack').onclick = () => {
+  const form = $('#customPackForm');
+  form.hidden = !form.hidden;
+  $('#btnCustomPack').setAttribute('aria-expanded', String(!form.hidden));
+  if (!form.hidden) $('#customAmount').focus();
+};
+$('#customAmount').oninput = event => {
+  const euros = Number(String(event.target.value).replace(',', '.'));
+  const valid = Number.isFinite(euros) && euros >= 0.5;
+  const diamonds = valid ? Math.floor(euros * 100) : 0;
+  $('#customEstimate').textContent = `≈ ${diamonds.toLocaleString('pt-PT')} diamantes`;
+  if (valid) {
+    selectPack({ diamonds, price: euros.toLocaleString('pt-PT', {
+      style: 'currency', currency: 'EUR' }) }, null);
+    $('#customPackNote').textContent =
+      `${selectedPack.price} · ≈ ${diamonds.toLocaleString('pt-PT')} diamantes`;
+  }
+};
+$$('.pay').forEach(button => button.onclick = () => toast(
+  `${button.dataset.pay}: pagamento ainda não ligado. Selecionado: ` +
+  `${selectedPack.diamonds.toLocaleString('pt-PT')} diamantes — ${selectedPack.price}. ` +
+  'Nenhum valor foi cobrado nem creditado.'));
+$('#btnRechargeMore').onclick = () => toast('Pagamento ainda não ligado — nenhum valor é cobrado.');
+$$('[data-recharge-nav]').forEach(button => button.onclick = () => {
+  closeModal('#modalWallet');
+  /* Aberta a partir da câmara/live: voltar ao mesmo sítio, sem
+     trocar de ecrã por baixo do palco da câmara. */
+  if (!stage.hidden) return;
+  if (button.dataset.rechargeNav === 'create') { openCreate('camera'); return; }
+  const target = document.querySelector(
+    `#bottomNav [data-screen="${button.dataset.rechargeNav}"]`);
+  if (target) target.click();
+});
 renderBalance();
 
 /* ============================================================
@@ -323,7 +380,9 @@ function closeCreate() {
   stopCamera();
   stage.hidden = true;
   $('#bottomNav').style.display = '';       // só volta com a seta de voltar
-  $('#topbar').style.display = '';
+  /* Perfil tem capa própria: o cabeçalho global continua escondido. */
+  $('#topbar').style.display =
+    $('#screen-profile').classList.contains('active') ? 'none' : '';
   state.live = null; state.battle = false;
   $('#battlePane').hidden = true; $('#giftDrawer').hidden = true;
 }
@@ -438,6 +497,7 @@ const GIFTS = [
 $('#giftGrid').innerHTML = GIFTS.map(([emo, name, price], i) =>
   `<button class="gift" data-i="${i}"><span class="emo">${emo}</span><small>${name}</small><b>💎 ${price}</b></button>`).join('');
 $('#btnGift').onclick = () => { $('#giftDrawer').hidden = !$('#giftDrawer').hidden; };
+$('#btnCloseGift').onclick = () => { $('#giftDrawer').hidden = true; };
 $('#btnRose').onclick = () => sendGift(0);
 $('#btnRechargeFromGift').onclick = () => openModal('#modalWallet');
 $$('.gift').forEach(g => g.onclick = () => sendGift(+g.dataset.i));
