@@ -114,26 +114,8 @@ const storyHtml = DEMO_STORIES.map(([ini, name, cls]) =>
   `<div class="story"><div class="ring ${cls}"><span>${ini}</span></div>${name}</div>`).join('');
 $('#stories').innerHTML = storyHtml;
 $('#inboxStories').innerHTML = storyHtml;
-const lisbonScene = `<svg class="lisbon-scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0e33"/><stop offset=".55" stop-color="#1a0f42"/><stop offset="1" stop-color="#0a1030"/></linearGradient>
-<linearGradient id="tram" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset=".6" stop-color="#f5a623"/><stop offset="1" stop-color="#c96a12"/></linearGradient></defs>
-<rect width="400" height="760" fill="url(#sky)"/>
-<circle cx="330" cy="90" r="26" fill="#ffe9a8" opacity=".85"/>
-<path d="M0 330 Q120 210 230 255 T400 215 V760 H0Z" fill="#12163d"/>
-<path d="M0 405 Q140 300 260 340 T400 320 V760 H0Z" fill="#0d1130"/>
-${Array.from({length:70},(_,i)=>`<rect x="${(i*53)%400}" y="${255+(i*37)%190}" width="7" height="9" rx="1" fill="${i%3?'#ffd98a':'#9fdcff'}" opacity=".85"/>`).join('')}
-<path d="M0 760 L150 470 H255 L400 760Z" fill="#0d1233"/>
-<path d="M70 760 L185 480 M330 760 L225 480" stroke="#7d8cff" stroke-width="3" opacity=".7"/>
-<g><rect x="118" y="430" width="185" height="150" rx="34" fill="url(#tram)"/>
-<rect x="132" y="448" width="157" height="62" rx="24" fill="#1b2a6b"/>
-<path d="M150 448v62M190 448v62M230 448v62M268 448v62" stroke="#8fd8ff" stroke-width="3"/>
-<rect x="132" y="522" width="157" height="10" rx="5" fill="#54c8ff"/>
-<circle cx="158" cy="552" r="9" fill="#fff3c4"/><circle cx="264" cy="552" r="9" fill="#fff3c4"/>
-<path d="M210 430 L255 378 M210 430 L165 378" stroke="#aab4d8" stroke-width="4"/></g>
-<path d="M0 380 Q200 330 400 370" stroke="#54c8ff" stroke-width="2" fill="none" opacity=".65"/>
-</svg>`;
 $('#feed').innerHTML = `
-  <article class="feed-card">${lisbonScene}
+  <article class="feed-card"><img class="feed-photo" src="/feed.webp" alt="Lisboa à noite com elétrico amarelo"><div class="feed-shade" aria-hidden="true"></div>
     <div class="feed-meta"><b>Lisboa Futura</b> <span class="handle-light">@lisboa.futura</span> <span class="demo-badge">demo</span>
     <p>Lisboa 2027: o elétrico passa e a cidade brilha.<br>Segue para veres a próxima rua ✨</p>
     <small>♪ som original · @lisboa.futura · som original</small></div>
@@ -156,11 +138,30 @@ $$('.feed-tabs button').forEach(b => b.onclick = () => {
   $$('.feed-tabs button').forEach(x => x.classList.toggle('on', x === b));
 });
 $('#btnSearch').onclick = () => toast('⌕ DIAMOND PRO LIVE');
-$('#friendsList').innerHTML = `<div class="row-card"><div class="avatar dp-avatar">DP</div>
-  <div><b>DIAMOND PRO LIVE 👑✓</b><div class="muted">@diamondprolive</div></div></div>`;
-$('#inboxList').innerHTML = `<div class="row-card"><span style="font-size:1.6rem">💎</span>
-  <div><b>DIAMOND PRO LIVE</b><div class="muted">${T.createAccount} · Email + ${T.code.toLowerCase()}</div></div></div>`;
-$('#posts').innerHTML = '';
+$('#friendsList').innerHTML = [['DP','DIAMOND PRO LIVE 👑✓','@diamondprolive','dp-avatar'],
+  ['LF','Lisboa Futura','@lisboa.futura · demo',''],['PL','Pixel Leo','@pixel.leo · demo',''],
+  ['DK','DJ Kairos','@dj.kairos · demo','']].map(([ini,name,handle,cls]) =>
+  `<div class="row-card friend-row"><div class="avatar ${cls}">${ini}</div>
+   <div><b>${name}</b><div class="muted">${handle}</div></div><span class="friend-dot"></span></div>`).join('');
+const DEMO_INBOX = [
+  ['DP','DIAMOND PRO LIVE','Bem-vindo à DIAMOND PRO LIVE 💎','agora','dp-avatar'],
+  ['LF','Lisboa Futura','A live de Lisboa começa já ✨','12 min',''],
+  ['PL','Pixel Leo','Enviou-te um presente demo 🎁','1 h',''],
+  ['DK','DJ Kairos','Batalha hoje à noite? ⚔️','3 h',''],
+  ['M','Marta','Adorei a tua story 💜','ontem','']];
+$('#inboxList').innerHTML = DEMO_INBOX.map(([ini,name,preview,time,cls]) =>
+  `<button class="row-card inbox-row" type="button"><span class="avatar ${cls}">${ini}</span>
+   <span class="inbox-copy"><b>${name}</b><small>${preview}</small></span>
+   <span class="inbox-time">${time}<em>demo</em></span></button>`).join('') +
+  `<button class="row-card inbox-row inbox-account" type="button"><span class="avatar dp-avatar">💎</span>
+   <span class="inbox-copy"><b>${T.createAccount}</b><small>Email + ${T.code.toLowerCase()}</small></span>
+   <span class="inbox-chevron">›</span></button>`;
+$$('#inboxList .inbox-row').forEach((row,i)=>row.onclick=()=>{
+  if(i===DEMO_INBOX.length) openModal('#modalRegister'); else toast('💬 demo');
+});
+$('#posts').innerHTML = `<div class="post-tile"><img src="/feed.webp" alt=""><span>Lisboa demo</span></div>
+  <div class="post-tile post-logo"><img src="/logo.webp" alt=""><span>DIAMOND</span></div>
+  <div class="post-tile"><img src="/feed.webp" alt=""><span>Live demo</span></div>`;
 $('#btnNearby').onclick = () => {
   if (!navigator.geolocation) return toast('📍 ✕');
   navigator.geolocation.getCurrentPosition(

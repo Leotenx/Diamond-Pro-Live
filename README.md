@@ -4,7 +4,7 @@ App futurística de lives: feed Para Ti, histórias, amigos, entrada, perfil
 verificado, câmara/Criar, live solo, batalhas, reuniões aberto/privado,
 presentes em diamantes (1–9.999, leão 3D máximo), carteira e recarga.
 
-**Tema:** escuro premium azul-noite/roxo quase preto, glass escuro, acentos roxo/dourado discretos (v8, menos azul). Câmara frontal 1080×1920, 60fps se suportado. Ecrã de recarga igual ao exemplo aprovado: saldo real/demo, pacotes 10/0,50 €, 50/0,90 €, 500/4,99 €, 1.000/9,99 €, valor personalizado, Apple Pay principal e MB WAY/Revolut/Google Pay/Cartão bancário secundários.
+**Tema:** escuro premium azul-noite/roxo quase preto, glass escuro, acentos roxo/dourado discretos (v9, qualidade da imagem de recarga em todo o site; feed com foto fotográfica Lisboa/noite em feed.webp, sem cartoon nem diamante gigante de fundo). Câmara frontal 1080×1920, 60fps se suportado. Ecrã de recarga igual ao exemplo aprovado: saldo real/demo, pacotes 10/0,50 €, 50/0,90 €, 500/4,99 €, 1.000/9,99 €, valor personalizado, Apple Pay principal e MB WAY/Revolut/Google Pay/Cartão bancário secundários.
 
 Servidor Node **sem dependências externas**, estrutura **plana sem pastas**: todos os ficheiros na raiz.
 
@@ -15,7 +15,7 @@ Servidor Node **sem dependências externas**, estrutura **plana sem pastas**: to
    todos na raiz: `index.html`, `styles.css`, `app.js`, `logo.webp`,
    `server.js`, `package.json`, `render.yaml`, `README.md`, `.gitignore`.
    O servidor só serve publicamente `index.html`, `styles.css`, `app.js`
-   e `logo.webp`; `server.js`, `package.json`, `README.md`,
+   `logo.webp` e `feed.webp`; `server.js`, `package.json`, `README.md`,
    `render.yaml` e `.env` nunca são expostos.
 3. No Render: **New → Web Service** → ligar o repositório.
 4. Start Command: `npm start` (a porta vem da variável `PORT` do Render).
