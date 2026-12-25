@@ -6,22 +6,23 @@
 <title>DIAMOND PRO LIVE</title>
 <meta name="theme-color" content="#1b2a6b">
 <link rel="icon" href="/logo.webp">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=5">
 </head>
 <body>
 <div class="bg-gem" aria-hidden="true"><img src="/logo.webp" alt=""></div>
 
 <header id="topbar">
   <img class="logo" src="/logo.webp" alt="DIAMOND PRO LIVE">
-  <div class="brand">DIAMOND <span>PRO LIVE</span></div>
-  <button class="icon-btn" id="btnWalletTop" aria-label="Carteira">💎 <b id="balanceTop">0</b></button>
+  <div class="brand"><span class="b-diamond">DIAMOND</span> <span class="b-pro">PRO</span> <span class="b-live">LIVE</span></div>
+  <button class="icon-btn search-btn" id="btnSearch" aria-label="Pesquisar">⌕</button>
+  <button class="icon-btn wallet-pill" id="btnWalletTop" aria-label="Carteira">💎 <b id="balanceTop">0</b><small>demo</small></button>
 </header>
 
 <main id="screens">
   <section class="screen active" id="screen-home">
-    <div class="stories" id="stories"></div>
-    <div class="feed-tabs"><button class="on" data-i18n="forYou">Para Ti</button><button data-i18n="following">A seguir</button></div>
     <div id="feed"></div>
+    <div class="feed-tabs"><button data-i18n="following">A seguir</button><button class="on" data-i18n="forYou">Para Ti</button><button class="live-tab" id="btnLiveTab">● LIVE</button></div>
+    <div class="stories" id="stories"></div>
   </section>
 
   <section class="screen" id="screen-friends">
@@ -33,40 +34,53 @@
 
   <section class="screen" id="screen-inbox">
     <h2 data-i18n="inbox">Entrada</h2>
+    <div class="stories inbox-stories" id="inboxStories"></div>
     <div id="inboxList"></div>
   </section>
 
   <section class="screen" id="screen-profile">
-    <div class="cover" id="profileCover"></div>
+    <div class="cover" id="profileCover">
+      <span>DIAMOND</span><small>P R O&nbsp;&nbsp;L I V E</small>
+      <div class="cover-tools">
+        <button class="icon-btn small" id="btnWallet" aria-label="Carteira">▣</button>
+        <button class="icon-btn small" id="btnSettings" aria-label="Definições">⚙</button>
+        <button class="icon-btn small" id="btnMenu" aria-label="Menu">☰</button>
+      </div>
+    </div>
     <div class="profile-head">
-      <img class="avatar big" src="/logo.webp" alt="">
-      <div>
-        <div class="pname">Leomonde <span class="verified" title="Verificado">✔</span></div>
-        <div class="muted">@leomonde · DIAMOND PRO LIVE</div>
-      </div>
-      <div class="profile-tools">
-        <button class="icon-btn small" id="btnWallet" aria-label="Carteira">💎</button>
-        <button class="icon-btn small" id="btnSettings" aria-label="Definições">⚙️</button>
+      <div class="avatar big dp-avatar" aria-hidden="true">DP</div>
+      <div class="profile-actions">
+        <button class="diamond-pill" id="btnWalletProfile">💎 <b id="balanceProfile">0</b><small>demo</small></button>
+        <button class="edit-profile" id="btnEditProfile">Editar perfil</button>
       </div>
     </div>
+    <div class="pname">DIAMOND PRO LIVE <span class="gold-badge">👑✓</span></div>
+    <div class="handle">@diamondprolive</div>
+    <div class="owner-band">👑 DONO DA DIAMOND PRO LIVE · Selo verificado ✓</div>
     <div class="stats">
-      <div><b>0</b><span data-i18n="following">A seguir</span></div>
-      <div><b>0</b><span data-i18n="followers">Seguidores</span></div>
-      <div><b>0</b><span data-i18n="likes">Gostos</span></div>
+      <div><span data-i18n="following">A seguir</span><b>2</b></div>
+      <div><span data-i18n="followers">Seguidores</span><b>0</b></div>
+      <div><span data-i18n="likes">Gostos</span><b>0</b></div>
+      <div><span>Posts</span><b>0</b></div>
     </div>
-    <div class="theme-row" id="themeRow"></div>
-    <button class="glass-btn" id="btnVerified">✔ <span data-i18n="getVerified">Selo verificado</span> — 15 €</button>
-    <button class="glass-btn" id="btnRegister" data-i18n="createAccount">Criar conta</button>
+    <button class="start-live-battle" id="btnStartBattle">((•))&nbsp; Começar live / batalha</button>
+    <h3 class="posts-title">✨ Posts</h3>
+    <p class="muted posts-empty">Ainda sem posts. Publica o primeiro em Criar.</p>
     <div class="posts" id="posts"></div>
+    <div class="theme-row" id="themeRow" aria-label="Cores do tema"></div>
+    <button class="glass-btn profile-extra" id="btnVerified">✔ <span data-i18n="getVerified">Selo verificado</span> — 15 €</button>
+    <button class="glass-btn profile-extra" id="btnRegister" data-i18n="createAccount">Criar conta</button>
+    <button class="logout-btn" id="btnLogout">Terminar sessão</button>
+    <div class="profile-footer">👑 DIAMOND PRO LIVE · 2027 🚀</div>
   </section>
 </main>
 
 <nav id="bottomNav">
-  <button data-screen="home" class="on"><span>🏠</span><small data-i18n="home">Início</small></button>
-  <button data-screen="friends"><span>👥</span><small data-i18n="friends">Amigos</small></button>
-  <button id="btnCreate" class="plus" aria-label="Criar"><span>+</span></button>
-  <button data-screen="inbox"><span>✉️</span><small data-i18n="inbox">Entrada</small></button>
-  <button data-screen="profile"><span>👤</span><small data-i18n="profile">Perfil</small></button>
+  <button data-screen="home" class="on"><span class="nav-ico">⌂</span><small data-i18n="home">Início</small></button>
+  <button data-screen="friends"><span class="nav-ico">👥</span><small data-i18n="friends">Amigos</small></button>
+  <button id="btnCreate" class="plus" aria-label="Criar"><span class="nav-ico plus-ico">+</span><small>Criar</small></button>
+  <button data-screen="inbox"><span class="nav-ico">✉</span><small data-i18n="inbox">Entrada</small></button>
+  <button data-screen="profile"><span class="nav-ico">👤</span><small data-i18n="profile">Perfil</small></button>
 </nav>
 
 <div id="cameraStage" hidden>
@@ -189,7 +203,7 @@
   <div class="settings-list">
     <button data-i18n="privacy">Privacidade</button><button data-i18n="security">Segurança da conta</button>
     <button data-i18n="notifications">Notificações</button><button data-i18n="language">Idioma (automático)</button>
-    <button data-i18n="liveSettings">Definições de LIVE</button><button data-i18n="blocked">Contas bloqueadas</button>
+    <button data-i18n="liveSettings">Definições de LIVE</button><button data-i18n="blocked">Contas bloqueadas</button><button id="btnVerifiedSettings">✔ Selo verificado — 15 €</button><button id="btnRegisterSettings">Criar conta</button>
   </div>
   <button class="glass-btn" data-close data-i18n="close">Fechar</button>
 </div></div>
@@ -219,6 +233,6 @@
 </div></div>
 
 <div id="toast" hidden></div>
-<script src="/app.js?v=3"></script>
+<script src="/app.js?v=5"></script>
 </body>
 </html>
