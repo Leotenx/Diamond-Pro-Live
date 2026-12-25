@@ -10,7 +10,7 @@ const I18N = {
     followers:'Seguidores',likes:'Gostos',camera:'CÂMARA',create:'CRIAR',meeting:'REUNIÃO',photo:'FOTO',
     flip:'Inverter',enhance:'Melhorar',effects:'Efeitos',settings:'Definições',multiGuests:'Multiconvidados',
     startLive:'Iniciar uma LIVE',battle:'Batalha',gifts:'Presentes',recharge:'Recarregar',open:'Aberto',
-    private:'Privado',meetOpenNote:'Reunião aberta: espectadores ouvem.',
+    private:'Privado',meetOpenNote:'Reunião aberta: espectadores ouvem.',enterMeeting:'Entrar na reunião',
     meetPrivateNote:'Privado: espectadores veem a reunião, mas sem som. Só a sala ouve.',
     waitingOpponent:'A aguardar adversário…',micOn:'microfone ligado',
     confirmExitTitle:'Confirmar para desligar?',confirmExitNote:'Se não confirmares, continuas em live.',
@@ -28,7 +28,7 @@ const I18N = {
     followers:'Followers',likes:'Likes',camera:'CAMERA',create:'CREATE',meeting:'MEETING',photo:'PHOTO',
     flip:'Flip',enhance:'Enhance',effects:'Effects',settings:'Settings',multiGuests:'Multi-guests',
     startLive:'Start a LIVE',battle:'Battle',gifts:'Gifts',recharge:'Recharge',open:'Open',
-    private:'Private',meetOpenNote:'Open meeting: viewers can hear.',
+    private:'Private',meetOpenNote:'Open meeting: viewers can hear.',enterMeeting:'Enter meeting',
     meetPrivateNote:'Private: viewers see the meeting with no sound. Only the room hears.',
     waitingOpponent:'Waiting for opponent…',micOn:'microphone on',
     confirmExitTitle:'Confirm to end?',confirmExitNote:'If you do not confirm, you stay live.',
@@ -46,7 +46,7 @@ const I18N = {
     followers:'Seguidores',likes:'Me gusta',camera:'CÁMARA',create:'CREAR',meeting:'REUNIÓN',photo:'FOTO',
     flip:'Invertir',enhance:'Mejorar',effects:'Efectos',settings:'Ajustes',multiGuests:'Multiinvitados',
     startLive:'Iniciar un LIVE',battle:'Batalla',gifts:'Regalos',recharge:'Recargar',open:'Abierto',
-    private:'Privado',meetOpenNote:'Reunión abierta: los espectadores escuchan.',
+    private:'Privado',meetOpenNote:'Reunión abierta: los espectadores escuchan.',enterMeeting:'Entrar en la reunión',
     meetPrivateNote:'Privado: los espectadores ven sin sonido. Solo la sala escucha.',
     waitingOpponent:'Esperando oponente…',micOn:'micrófono activado',
     confirmExitTitle:'¿Confirmar para terminar?',confirmExitNote:'Si no confirmas, sigues en directo.',
@@ -64,7 +64,7 @@ const I18N = {
     followers:'Abonnés',likes:'J’aime',camera:'CAMÉRA',create:'CRÉER',meeting:'RÉUNION',photo:'PHOTO',
     flip:'Inverser',enhance:'Améliorer',effects:'Effets',settings:'Réglages',multiGuests:'Multi-invités',
     startLive:'Démarrer un LIVE',battle:'Bataille',gifts:'Cadeaux',recharge:'Recharger',open:'Ouvert',
-    private:'Privé',meetOpenNote:'Réunion ouverte : les spectateurs entendent.',
+    private:'Privé',meetOpenNote:'Réunion ouverte : les spectateurs entendent.',enterMeeting:'Entrer dans la réunion',
     meetPrivateNote:'Privé : les spectateurs voient sans son. Seule la salle entend.',
     waitingOpponent:'En attente d’un adversaire…',micOn:'micro activé',
     confirmExitTitle:'Confirmer pour terminer ?',confirmExitNote:'Sans confirmation, tu restes en direct.',
@@ -316,6 +316,8 @@ function setMode(mode) {
   $('#panelPreLive').hidden = mode !== 'live';
   $('#panelMeeting').hidden = mode !== 'reuniao';
   $('#panelLive').hidden = true;
+  $('#giftDrawer').hidden = true;
+  $('#battlePane').hidden = true; state.battle = false;
   $('#meetingGrid').hidden = mode !== 'reuniao';
   if (mode === 'reuniao') renderMeeting();
   $$('.create-modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
@@ -352,11 +354,14 @@ function renderMeeting() {
 }
 $('#meetOpen').onclick = () => { state.meetingPrivate = false; renderMeeting(); };
 $('#meetPrivate').onclick = () => { state.meetingPrivate = true; renderMeeting(); };
+$('#btnEnterMeeting').onclick = () => { renderMeeting(); toast(state.meetingPrivate ? '🔇' : '🎙️'); };
 
 /* ---------- Live solo / batalha ---------- */
 $('#btnStartLive').onclick = () => {
   state.live = { startedAt: Date.now(), viewersEntered: 0, diamonds: 0, likes: 0,
     title: $('#liveTitle').value.trim(), goal: $('#liveGoal').value.trim() };
+  $('#panelCreate').hidden = true; $('#panelMeeting').hidden = true;
+  $('#meetingGrid').hidden = true; $('#giftDrawer').hidden = true;
   $('#panelPreLive').hidden = true;
   $('#panelLive').hidden = false;
   $('#chatBox').innerHTML = '';

@@ -4,8 +4,7 @@ App futurística de lives: feed Para Ti, histórias, amigos, entrada, perfil
 verificado, câmara/Criar, live solo, batalhas, reuniões aberto/privado,
 presentes em diamantes (1–9.999, leão 3D máximo), carteira e recarga.
 
-**Tema:** fundo escuro/preto com neons roxo/azul/dourado a brilhar atrás
-(tipo capa néon), em toda a app; botões em Liquid Glass.
+**Tema:** Liquid Glass azul/roxo/dourado em toda a app.
 
 Servidor Node **sem dependências externas**, estrutura **plana sem pastas**: todos os ficheiros na raiz.
 
