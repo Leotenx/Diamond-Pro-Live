@@ -102,6 +102,8 @@ function renderBalance() {
 $$('#bottomNav [data-screen]').forEach(btn => btn.onclick = () => {
   $$('#bottomNav [data-screen]').forEach(b => b.classList.toggle('on', b === btn));
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + btn.dataset.screen));
+  /* Perfil tem a sua própria capa: sem cabeçalho global por cima dela */
+  $('#topbar').style.display = btn.dataset.screen === 'profile' ? 'none' : '';
 });
 
 /* ---------- Feed / histórias / amigos / entrada (estrutura, sem pessoas falsas) ---------- */
@@ -217,22 +219,15 @@ renderBalance();
 const video = $('#camVideo');
 let cssZoom = 1;
 
-async function widestFrontCameraId() {
-  try {
-    const devices = await navigator.mediaDevices.enumerateDevices();
-    const cams = devices.filter(d => d.kind === 'videoinput');
-    const wide = cams.find(d => /ultra|wide|0\.5|grande angular/i.test(d.label));
-    return wide ? wide.deviceId : null;
-  } catch { return null; }
-}
-
 async function startCamera() {
   stopCamera();
   const audio = { echoCancellation: true, noiseSuppression: true };
+  /* Frontal por defeito (state.facing='user'): exact primeiro para
+     nunca abrir a traseira/chão; fallbacks seguros a seguir. */
   const attempts = [
-    { video: { facingMode: state.facing, width: { ideal: 1080 }, height: { ideal: 1920 },
-        aspectRatio: { ideal: 9 / 16 }, resizeMode: 'none' }, audio },
-    { video: { facingMode: state.facing, width: { ideal: 720 }, height: { ideal: 1280 },
+    { video: { facingMode: { exact: state.facing }, width: { ideal: 1080 }, height: { ideal: 1920 },
+        aspectRatio: { ideal: 9 / 16 } }, audio },
+    { video: { facingMode: { ideal: state.facing }, width: { ideal: 720 }, height: { ideal: 1280 },
         aspectRatio: { ideal: 9 / 16 } }, audio },
     { video: { facingMode: state.facing }, audio },
     { video: true, audio }
@@ -244,25 +239,8 @@ async function startCamera() {
   }
   if (!stream) throw lastErr || new Error('camera_unavailable');
 
-  /* Lente frontal mais larga (ultra-wide) se o telemóvel tiver:
-     é isto que afasta a pessoa sem desfocado nem caixa. */
-  if (state.facing === 'user') {
-    const wideId = await widestFrontCameraId();
-    const currentId = stream.getVideoTracks()[0]?.getSettings().deviceId;
-    if (wideId && wideId !== currentId) {
-      try {
-        const wideStream = await navigator.mediaDevices.getUserMedia({
-          video: { deviceId: { exact: wideId }, width: { ideal: 1080 }, height: { ideal: 1920 },
-            aspectRatio: { ideal: 9 / 16 } }, audio });
-        stream.getTracks().forEach(t => t.stop());
-        stream = wideStream;
-      } catch { /* mantém a câmara atual */ }
-    }
-  }
-
   state.stream = stream;
   video.srcObject = stream;
-  video.classList.toggle('rear', state.facing !== 'user');
   cssZoom = 1; applyCssZoom();
 
   /* Zoom mínimo real da lente (alvo 0,4×) quando o browser expõe. */
@@ -277,17 +255,7 @@ async function startCamera() {
 
   $('#micBadge').hidden = !stream.getAudioTracks().length;
   await video.play().catch(() => {});
-  fitVideo();
 }
-
-function fitVideo() {
-  /* Se o stream vier landscape (videoWidth > videoHeight), rodar 90°
-     para vertical real. Nunca ampliar/cortar a cara com cover. */
-  const landscape = video.videoWidth > 0 && video.videoWidth > video.videoHeight;
-  video.classList.toggle('rotated', landscape);
-}
-video.addEventListener('loadedmetadata', fitVideo);
-video.addEventListener('resize', fitVideo);
 
 function stopCamera() {
   if (state.stream) state.stream.getTracks().forEach(t => t.stop());
@@ -296,11 +264,9 @@ function stopCamera() {
 }
 
 function applyCssZoom() {
-  const rotated = video.classList.contains('rotated');
-  const rear = video.classList.contains('rear');
-  if (rotated) video.style.transform =
-    `translate(-50%,-50%) rotate(90deg) ${rear ? '' : 'scaleY(-1)'} scale(${cssZoom})`;
-  else video.style.transform = `${rear ? '' : 'scaleX(-1)'} scale(${cssZoom})`;
+  /* Sem espelho/inversão e sem rotação: vídeo sempre centrado e a
+     ocupar o ecrã todo. Pinça só amplia a partir do centro. */
+  video.style.transform = cssZoom > 1 ? `scale(${cssZoom})` : '';
 }
 
 /* Zoom só pinça de dois dedos (sem botões de zoom) */

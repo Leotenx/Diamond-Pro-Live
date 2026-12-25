@@ -95,13 +95,8 @@ box-shadow:0 6px 20px rgba(90,80,255,.6),inset 0 1px 0 rgba(255,255,255,.5)}
 
 /* ===== PALCO CÂMARA: um só vídeo nítido, vertical, ecrã todo ===== */
 #cameraStage{position:fixed;inset:0;z-index:60;background:#000;overflow:hidden;touch-action:none}
-#camVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;
-transform:scaleX(-1)} /* espelho frontal */
-/* Stream landscape detetado: roda 90° para vertical real em vez de ampliar/cortar */
-#camVideo.rotated{inset:auto;left:50%;top:50%;width:100dvh;height:100dvw;object-fit:cover;
-transform:translate(-50%,-50%) rotate(90deg) scaleY(-1)}
-#camVideo.rear{transform:none}
-#camVideo.rotated.rear{transform:translate(-50%,-50%) rotate(90deg)}
+#camVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+object-position:center center;background:#000;transform:none;transform-origin:center center}
 #btnBack{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;z-index:75;
 width:38px;height:38px;border-radius:50%;font-size:1.6rem;line-height:1;color:#fff;
 background:rgba(10,8,35,.45);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(12px)}
@@ -335,3 +330,88 @@ box-shadow:0 10px 30px rgba(90,80,255,.65)}
 color:#e8ecff;border:1px solid rgba(160,190,255,.45);background:rgba(10,16,60,.4)}
 .profile-footer{text-align:center;color:var(--muted);font-weight:800;font-size:.85rem;padding-bottom:18px}
 @media (max-width:420px){.diamond-pill,.edit-profile{padding:10px 12px;font-size:.86rem}.owner-band{font-size:.72rem}}
+
+/* ===== v6: câmara frontal ecrã todo + botões muito mais pequenos ===== */
+#camVideo,#camVideo.rotated,#camVideo.rear,#camVideo.rotated.rear{
+  position:absolute;inset:0;left:0;top:0;width:100%;height:100%;
+  object-fit:cover;object-position:center center;transform:none;transform-origin:center center}
+#topbar{padding:calc(env(safe-area-inset-top) + 5px) 12px 4px;gap:7px}
+.logo{width:27px;height:27px;border-radius:8px}
+.brand{font-size:.8rem}
+.icon-btn{padding:4px 9px;font-size:.8rem}
+.icon-btn.small{width:28px;height:28px;font-size:.8rem}
+.search-btn{width:29px;height:29px;font-size:1rem}
+.screen{padding:calc(env(safe-area-inset-top) + 46px) 12px 74px}
+h2{font-size:1.05rem;margin:6px 2px}
+.glass-btn,.primary{padding:8px;margin:7px 0;font-size:.88rem;border-radius:13px}
+.row-card{padding:8px 10px;margin:7px 0;border-radius:14px}
+.avatar{width:38px;height:38px}
+.feed-tabs{top:calc(env(safe-area-inset-top) + 40px);gap:20px}
+.feed-tabs button{font-size:.86rem;padding:4px 2px}
+.live-tab{padding:4px 13px!important}
+#screen-home .stories{top:calc(env(safe-area-inset-top) + 72px)}
+.story{font-size:.6rem}
+.story .ring{width:46px;height:46px;border-width:2px}
+.story .ring span{font-size:.85rem}
+.feed-meta{bottom:calc(env(safe-area-inset-bottom) + 82px);right:64px}
+.feed-meta b{font-size:1rem}.feed-meta p{font-size:.86rem;margin:5px 0 4px}
+.feed-meta small{font-size:.72rem}
+.feed-actions{bottom:calc(env(safe-area-inset-bottom) + 82px);gap:10px}
+.feed-actions button{font-size:1.15rem}.feed-actions small{font-size:.62rem}
+.rail-avatar{width:40px;height:40px}.rail-avatar i{width:17px;height:17px;font-size:.8rem;bottom:-7px}
+.rail-gift{width:44px;height:44px;font-size:1.15rem!important}
+#bottomNav{bottom:calc(env(safe-area-inset-bottom) + 7px);width:min(calc(100% - 28px),500px);padding:4px 8px}
+#bottomNav button{min-width:46px;gap:1px}
+#bottomNav button small{font-size:.58rem}
+.nav-ico{width:30px;height:30px;font-size:.9rem}
+#bottomNav .plus span{width:46px;height:30px}
+.plus-ico{font-size:1.3rem!important}
+/* Perfil compacto, sem cabeçalho global (JS esconde-o), avatar inteiro */
+#screen-profile{padding-top:calc(env(safe-area-inset-top) + 8px);padding-left:14px;padding-right:14px}
+.cover{height:104px;margin:-2px -14px 0;border-radius:0 0 20px 20px}
+.cover span{font-size:clamp(1.55rem,9vw,2.4rem)}
+.cover small{font-size:.62rem;letter-spacing:.48em;margin-top:5px}
+.cover-tools{top:8px;right:9px;gap:5px}
+.profile-head{position:relative;z-index:3;margin:-27px 0 4px;align-items:center;gap:10px}
+.avatar.big.dp-avatar{width:64px;height:64px;font-size:1.2rem;border-width:2px;flex:0 0 auto}
+.profile-actions{gap:6px;padding-bottom:0}
+.diamond-pill,.edit-profile{padding:6px 11px;font-size:.78rem}
+.pname{font-size:1.08rem;margin-top:5px}
+.gold-badge{font-size:.68rem;padding:1px 7px}
+.handle{font-size:.84rem;margin:2px 0 8px}
+.owner-band{padding:5px 11px;font-size:.68rem}
+.stats{gap:6px;margin:10px 0}
+.stats div{padding:7px 2px;border-radius:12px}
+.stats span{font-size:.62rem}.stats b{font-size:1rem}
+.start-live-battle{padding:8px 19px;font-size:.85rem;margin:2px auto 13px}
+.posts-title{font-size:.95rem;margin:4px 0 5px}
+.posts-empty{font-size:.82rem}
+.logout-btn{padding:7px 21px;font-size:.82rem;margin:15px auto 9px}
+.profile-footer{font-size:.72rem;padding-bottom:10px}
+/* Câmara/live: controlos pequenos, nada tapa a visão */
+#btnBack{width:30px;height:30px;font-size:1.25rem;top:calc(env(safe-area-inset-top) + 7px);left:9px}
+#micBadge{font-size:.62rem;padding:3px 8px;top:calc(env(safe-area-inset-top) + 9px);right:9px}
+.cam-panel{padding:6px 10px calc(env(safe-area-inset-bottom) + 9px);gap:7px}
+.durations{gap:10px}.durations button{font-size:.72rem;padding:3px 7px}
+#btnRecord{width:52px;height:52px;border-width:4px}
+.create-modes{gap:19px}
+.create-modes button{font-size:.68rem;letter-spacing:.09em;padding:4px 1px}
+.prelive-tools{gap:5px;max-width:430px}
+.prelive-tools button{flex:1 1 0;min-width:0;width:auto;padding:5px 1px;border-radius:12px;font-size:.95rem;gap:1px}
+.prelive-tools small{font-size:.52rem;overflow-wrap:anywhere;white-space:normal;line-height:1.05}
+#panelPreLive input{max-width:430px;padding:7px 11px;font-size:.85rem;border-radius:12px}
+#btnStartLive,#btnEnterMeeting{padding:7px 21px;font-size:.85rem}
+.meeting-toggle{gap:7px}.meeting-toggle button{padding:6px 17px;font-size:.82rem}
+.meet-note{font-size:.75rem}
+.mini-btn{padding:4px 9px;font-size:.75rem}
+.live-top{left:46px;gap:6px}
+.live-id{padding:3px 9px 3px 3px;gap:6px}.live-id img{width:24px;height:24px}
+.live-id b{font-size:.74rem}.live-id small{font-size:.62rem}
+.live-viewers{padding:3px 8px;font-size:.72rem}
+.chat-msg{padding:4px 9px;font-size:.75rem;border-radius:11px}
+.live-bottom{gap:5px}.live-bottom input{padding:6px 11px;font-size:.85rem}
+.live-bottom .mini-btn{width:32px;height:32px;font-size:.92rem}
+.seat{width:58px;font-size:.6rem}.seat .chair{height:58px;font-size:1.3rem;border-radius:15px}
+.gift{padding:8px 3px;border-radius:14px}.gift .emo{font-size:1.45rem}
+@media (max-width:380px){.prelive-tools small{font-size:.48rem}.create-modes{gap:14px}
+  .diamond-pill,.edit-profile{padding:6px 8px;font-size:.72rem}.owner-band{font-size:.62rem}}
