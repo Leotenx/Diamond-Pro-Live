@@ -8,7 +8,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const I18N = {
   pt:{home:'Início',friends:'Amigos',inbox:'C. de entrada',profile:'Perfil',forYou:'Para Ti',following:'A seguir',
     followers:'Seguidores',likes:'Gostos',camera:'CÂMARA',create:'CRIAR',meeting:'REUNIÃO',photo:'FOTO',
-    flip:'Inverter',enhance:'Melhorar',effects:'Efeitos',settings:'Definições',multiGuests:'Multiconvidados',
+    flip:'Inverter',enhance:'Melhorar',settings:'Definições',multiGuests:'Multiconvidados',
     startLive:'Iniciar uma LIVE',battle:'Batalha',gifts:'Presentes',recharge:'Recarregar',open:'Aberto',
     private:'Privado',meetOpenNote:'Reunião aberta: espectadores ouvem.',enterMeeting:'Entrar na reunião',
     meetPrivateNote:'Privado: espectadores veem a reunião, mas sem som. Só a sala ouve.',
@@ -26,7 +26,7 @@ const I18N = {
     allowNearby:'Permitir pessoas perto'},
   en:{home:'Home',friends:'Friends',inbox:'Inbox',profile:'Profile',forYou:'For You',following:'Following',
     followers:'Followers',likes:'Likes',camera:'CAMERA',create:'CREATE',meeting:'MEETING',photo:'PHOTO',
-    flip:'Flip',enhance:'Enhance',effects:'Effects',settings:'Settings',multiGuests:'Multi-guests',
+    flip:'Flip',enhance:'Enhance',settings:'Settings',multiGuests:'Multi-guests',
     startLive:'Start a LIVE',battle:'Battle',gifts:'Gifts',recharge:'Recharge',open:'Open',
     private:'Private',meetOpenNote:'Open meeting: viewers can hear.',enterMeeting:'Enter meeting',
     meetPrivateNote:'Private: viewers see the meeting with no sound. Only the room hears.',
@@ -44,7 +44,7 @@ const I18N = {
     allowNearby:'Allow nearby people'},
   es:{home:'Inicio',friends:'Amigos',inbox:'C. de entrada',profile:'Perfil',forYou:'Para Ti',following:'Siguiendo',
     followers:'Seguidores',likes:'Me gusta',camera:'CÁMARA',create:'CREAR',meeting:'REUNIÓN',photo:'FOTO',
-    flip:'Invertir',enhance:'Mejorar',effects:'Efectos',settings:'Ajustes',multiGuests:'Multiinvitados',
+    flip:'Invertir',enhance:'Mejorar',settings:'Ajustes',multiGuests:'Multiinvitados',
     startLive:'Iniciar un LIVE',battle:'Batalla',gifts:'Regalos',recharge:'Recargar',open:'Abierto',
     private:'Privado',meetOpenNote:'Reunión abierta: los espectadores escuchan.',enterMeeting:'Entrar en la reunión',
     meetPrivateNote:'Privado: los espectadores ven sin sonido. Solo la sala escucha.',
@@ -62,7 +62,7 @@ const I18N = {
     allowNearby:'Permitir personas cercanas'},
   fr:{home:'Accueil',friends:'Amis',inbox:'Boîte',profile:'Profil',forYou:'Pour Toi',following:'Suivis',
     followers:'Abonnés',likes:'J’aime',camera:'CAMÉRA',create:'CRÉER',meeting:'RÉUNION',photo:'PHOTO',
-    flip:'Inverser',enhance:'Améliorer',effects:'Effets',settings:'Réglages',multiGuests:'Multi-invités',
+    flip:'Inverser',enhance:'Améliorer',settings:'Réglages',multiGuests:'Multi-invités',
     startLive:'Démarrer un LIVE',battle:'Bataille',gifts:'Cadeaux',recharge:'Recharger',open:'Ouvert',
     private:'Privé',meetOpenNote:'Réunion ouverte : les spectateurs entendent.',enterMeeting:'Entrer dans la réunion',
     meetPrivateNote:'Privé : les spectateurs voient sans son. Seule la salle entend.',
@@ -358,9 +358,16 @@ if (window.visualViewport) {
 window.addEventListener('orientationchange', () => setTimeout(fitStage, 60));
 
 function applyCssZoom() {
-  /* Sem espelho/inversão e sem rotação: vídeo sempre centrado e a
-     ocupar o ecrã todo. Pinça só amplia a partir do centro. */
-  video.style.transform = `scale(${cssZoom})`;
+  /* Pré-visualização frontal tipo espelho (selfie/TikTok): virar
+     para a esquerda move a imagem para a esquerda no ecrã e para a
+     direita move para a direita. A imagem crua da câmara frontal
+     fazia o contrário (esquerda dele aparecia à direita) — era a
+     queixa dele. Câmara traseira normal, sem espelho. Vídeo sempre
+     centrado, vertical ecrã todo; pinça amplia a partir do centro.
+     A foto/vídeo gravados continuam sem espelho (imagem real). */
+  const mirror = state.facing === 'user' ? -1 : 1;
+  video.style.transform = `scale(${mirror * cssZoom}, ${cssZoom})`;
+  if (videoBg) videoBg.style.transform = video.style.transform;
 }
 
 /* Zoom só pinça de dois dedos (sem botões de zoom) */
@@ -456,7 +463,6 @@ $('#toolEnhance').onclick = () => {
   video.style.filter = state.enhance ? 'brightness(1.08) saturate(1.15)' : '';
   toast('✨ ' + (state.enhance ? 'ON' : 'OFF'));
 };
-$('#toolEffects').onclick = () => toast('💎 ' + T.effects);
 $('#toolSettings').onclick = () => openModal('#modalSettings');
 $('#toolGuests').onclick = () => { setMode('reuniao'); };
 
@@ -627,10 +633,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 /* ---------- Idiomas: todas as principais, pesquisáveis ---------- */
 const LANG_CODES=['pt','en','es','fr','de','it','nl','ca','gl','eu','zh','hi','ar','bn','ru','ja','pa','vi','tr','ko','fa','ur','ta','te','mr','gu','kn','ml','or','as','id','ms','th','my','km','lo','fil','he','el','cs','sk','hu','ro','bg','hr','sr','bs','sl','mk','sq','uk','be','lt','lv','et','fi','sv','no','da','is','ga','cy','sw','ha','yo','ig','am','zu','xh','af','ps','ku','az','ka','hy','kk','uz','mn','ne','si','kk','tg','ky','tt','ug','bo','dz'];
-const KEYS=['home','friends','inbox','profile','forYou','following','followers','likes','camera','create','meeting','photo','flip','enhance','effects','settings','multiGuests','startLive','battle','gifts','recharge','open','private','enterMeeting','close','privacy','security','notifications','language','liveSettings','blocked','createAccount','share','copyLink','comments','search','send','save','posts','editProfile','wallet'];
+const KEYS=['home','friends','inbox','profile','forYou','following','followers','likes','camera','create','meeting','photo','flip','enhance','settings','multiGuests','startLive','battle','gifts','recharge','open','private','enterMeeting','close','privacy','security','notifications','language','liveSettings','blocked','createAccount','share','copyLink','comments','search','send','save','posts','editProfile','wallet'];
 const TR={
-en:['Home','Friends','Inbox','Profile','For You','Following','Followers','Likes','CAMERA','CREATE','MEETING','PHOTO','Flip','Enhance','Effects','Settings','Multi-guests','Start a LIVE','Battle','Gifts','Recharge','Open','Private','Enter meeting','Close','Privacy','Account security','Notifications','Language','LIVE settings','Blocked accounts','Create account','Share','Copy link','Comments','Search','Send','Save','Posts','Edit profile','Wallet'],
-pt:['Início','Amigos','C. de entrada','Perfil','Para Ti','A seguir','Seguidores','Gostos','CÂMARA','CRIAR','REUNIÃO','FOTO','Inverter','Melhorar','Efeitos','Definições','Multiconvidados','Iniciar uma LIVE','Batalha','Presentes','Recarregar','Aberto','Privado','Entrar na reunião','Fechar','Privacidade','Segurança da conta','Notificações','Idioma','Definições de LIVE','Contas bloqueadas','Criar conta','Partilhar','Copiar link','Comentários','Pesquisar','Enviar','Guardar','Publicações','Editar perfil','Carteira'],
+en:['Home','Friends','Inbox','Profile','For You','Following','Followers','Likes','CAMERA','CREATE','MEETING','PHOTO','Flip','Enhance','Settings','Multi-guests','Start a LIVE','Battle','Gifts','Recharge','Open','Private','Enter meeting','Close','Privacy','Account security','Notifications','Language','LIVE settings','Blocked accounts','Create account','Share','Copy link','Comments','Search','Send','Save','Posts','Edit profile','Wallet'],
+pt:['Início','Amigos','C. de entrada','Perfil','Para Ti','A seguir','Seguidores','Gostos','CÂMARA','CRIAR','REUNIÃO','FOTO','Inverter','Melhorar','Definições','Multiconvidados','Iniciar uma LIVE','Batalha','Presentes','Recarregar','Aberto','Privado','Entrar na reunião','Fechar','Privacidade','Segurança da conta','Notificações','Idioma','Definições de LIVE','Contas bloqueadas','Criar conta','Partilhar','Copiar link','Comentários','Pesquisar','Enviar','Guardar','Publicações','Editar perfil','Carteira'],
 es:['Inicio','Amigos','C. de entrada','Perfil','Para Ti','Siguiendo','Seguidores','Me gusta','CÁMARA','CREAR','REUNIÓN','FOTO','Invertir','Mejorar','Efectos','Ajustes','Multiinvitados','Iniciar un LIVE','Batalla','Regalos','Recargar','Abierto','Privado','Entrar en la reunión','Cerrar','Privacidad','Seguridad de la cuenta','Notificaciones','Idioma','Ajustes de LIVE','Cuentas bloqueadas','Crear cuenta','Compartir','Copiar enlace','Comentarios','Buscar','Enviar','Guardar','Publicaciones','Editar perfil','Cartera'],
 fr:['Accueil','Amis','Boîte','Profil','Pour Toi','Suivis','Abonnés','J’aime','CAMÉRA','CRÉER','RÉUNION','PHOTO','Inverser','Améliorer','Effets','Réglages','Multi-invités','Démarrer un LIVE','Bataille','Cadeaux','Recharger','Ouvert','Privé','Entrer dans la réunion','Fermer','Confidentialité','Sécurité du compte','Notifications','Langue','Réglages LIVE','Comptes bloqués','Créer un compte','Partager','Copier le lien','Commentaires','Rechercher','Envoyer','Enregistrer','Publications','Modifier le profil','Portefeuille'],
 de:['Start','Freunde','Posteingang','Profil','Für dich','Folge ich','Follower','Likes','KAMERA','ERSTELLEN','MEETING','FOTO','Drehen','Verbessern','Effekte','Einstellungen','Multi-Gäste','LIVE starten','Battle','Geschenke','Aufladen','Offen','Privat','Meeting betreten','Schließen','Privatsphäre','Kontosicherheit','Benachrichtigungen','Sprache','LIVE-Einstellungen','Blockierte Konten','Konto erstellen','Teilen','Link kopieren','Kommentare','Suchen','Senden','Speichern','Beiträge','Profil bearbeiten','Geldbörse'],
@@ -661,7 +667,7 @@ hr:['Početna','Prijatelji','Inbox','Profil','Za tebe','Pratim','Pratitelji','Sv
 sr:['Почетна','Пријатељи','Пријемно','Профил','За тебе','Пратим','Пратиоци','Свиђања','КАМЕРА','КРЕИРАЈ','САСТАНАК','ФОТО','Окрени','Побољшај','Ефекти','Подешавања','Мулти-гости','Покрени LIVE','Битка','Поклони','Допуни','Отворено','Приватно','Уђи у састанак','Затвори','Приватност','Безбедност налога','Обавештења','Језик','Подешавања LIVE','Блокирани налози','Направи налог','Подели','Копирај везу','Коментари','Претражи','Пошаљи','Сачувај','Објаве','Измени профил','Новчаник'],
 he:['בית','חברים','תיבה','פרופיל','בשבילך','עוקב','עוקבים','אהבתי','מצלמה','יצירה','פגישה','תמונה','הפוך','שפר','אפקטים','הגדרות','אורחים רבים','התחל LIVE','קרב','מתנות','טעינה','פתוח','פרטי','כניסה לפגישה','סגור','פרטיות','אבטחת חשבון','התראות','שפה','הגדרות LIVE','חשבונות חסומים','יצירת חשבון','שיתוף','העתק קישור','תגובות','חיפוש','שלח','שמור','פוסטים','עריכת פרופיל','ארנק'],
 ms:['Laman utama','Rakan','Peti masuk','Profil','Untuk anda','Mengikuti','Pengikut','Suka','KAMERA','CIPTA','MESYUARAT','FOTO','Balikkan','Tingkatkan','Kesan','Tetapan','Multi-tetamu','Mula LIVE','Pertarungan','Hadiah','Tambah nilai','Terbuka','Peribadi','Masuk mesyuarat','Tutup','Privasi','Keselamatan akaun','Pemberitahuan','Bahasa','Tetapan LIVE','Akaun disekat','Buat akaun','Kongsi','Salin pautan','Komen','Cari','Hantar','Simpan','Catatan','Edit profil','Dompet'],
-fil:['Home','Mga kaibigan','Inbox','Profile','Para sa iyo','Sinusundan','Tagasunod','Gusto','CAMERA','GUMAWA','MEETING','LARAWAN','I-flip','Pagandahin','Effects','Settings','Multi-guests','Simulan ang LIVE','Battle','Regalo','Mag-recharge','Bukas','Pribado','Pumasok sa meeting','Isara','Privacy','Seguridad ng account','Mga abiso','Wika','LIVE settings','Naka-block','Gumawa ng account','Ibahagi','Kopyahin ang link','Mga komento','Maghanap','Ipadala','I-save','Mga post','I-edit ang profile','Wallet']};
+fil:['Home','Mga kaibigan','Inbox','Profile','Para sa iyo','Sinusundan','Tagasunod','Gusto','CAMERA','GUMAWA','MEETING','LARAWAN','I-flip','Pagandahin','Settings','Multi-guests','Simulan ang LIVE','Battle','Regalo','Mag-recharge','Bukas','Pribado','Pumasok sa meeting','Isara','Privacy','Seguridad ng account','Mga abiso','Wika','LIVE settings','Naka-block','Gumawa ng account','Ibahagi','Kopyahin ang link','Mga komento','Maghanap','Ipadala','I-save','Mga post','I-edit ang profile','Wallet']};
 const dictFor=code=>{const a=TR[code]||TR.en;const o={};KEYS.forEach((k,i)=>o[k]=a[i]||TR.en[i]);return o};
 let curCode=S.language==='auto'?((navigator.language||'en').slice(0,2).toLowerCase()):S.language;
 let L=dictFor(curCode);
@@ -950,23 +956,10 @@ function openTerms(kind){
 const bt=$('#btnTerms');if(bt)bt.onclick=()=>openTerms('Termos');
 const bp=$('#btnPrivacyTerms');if(bp)bp.onclick=()=>openTerms('Privacidade');
 
-/* ---------- Câmara: som/efeitos/temporizador/grelha/texto/gravar ---------- */
+/* ---------- Câmara: som/temporizador/grelha/texto/gravar ---------- */
 const gridOverlay=document.createElement('div');gridOverlay.id='gridOverlay';gridOverlay.hidden=true;stage.appendChild(gridOverlay);
 const textOverlay=document.createElement('div');textOverlay.id='textOverlay';textOverlay.hidden=true;stage.appendChild(textOverlay);
 const recBadge=document.createElement('div');recBadge.id='recBadge';recBadge.hidden=true;stage.appendChild(recBadge);
-function applyEffect(name){
- S.effect=name;persist();
- const filters={none:'',diamond:'saturate(1.25) contrast(1.08)',glow:'brightness(1.12) saturate(1.2)',vivid:'saturate(1.45) contrast(1.12)',mono:'grayscale(1) contrast(1.08)'};
- video.style.filter=filters[name]||'';
- $$('[data-effect]').forEach(b=>b.classList.toggle('on',b.dataset.effect===name));
-}
-$$('[data-effect]').forEach(b=>b.onclick=()=>applyEffect(S.effect===b.dataset.effect?'none':b.dataset.effect));
-function openEffects(){
- const names=[['none','Original','●'],['diamond','Diamante','◆'],['glow','Brilho','✨'],['vivid','Vivo','💎'],['mono','Preto e branco','◐']];
- openSheet(`${sheetHead(L.effects)}<div class="choice-grid">${names.map(([k,n,e])=>`<button data-effect-choice="${k}" class="${S.effect===k?'on':''}"><span>${e}</span>${n}</button>`).join('')}</div>`);
- $$('[data-effect-choice]').forEach(b=>b.onclick=()=>{applyEffect(b.dataset.effectChoice);openEffects()});
-}
-$('#toolEffects').onclick=openEffects;
 $('#railEnhance').onclick=()=>{state.enhance=!state.enhance;video.style.filter=state.enhance?'brightness(1.1) saturate(1.2)':'';toast('✨ '+(state.enhance?'ON':'OFF'))};
 $('#toolEnhance').onclick=()=>$('#railEnhance').click();
 $('#railTimer').onclick=()=>{
@@ -988,7 +981,9 @@ $('#camTopPill').onclick=()=>{
  openSheet(`${sheetHead('♪ Adicionar som')}${sounds.map(s=>`<button class="menu-row${S.sound===s?' on':''}" data-sound="${esc(s)}"><span>♪</span>${esc(s)}<i>${S.sound===s?'✔':'›'}</i></button>`).join('')}`);
  $$('[data-sound]').forEach(b=>b.onclick=()=>{S.sound=b.dataset.sound;persist();$('#camTopPill').textContent='♪ '+S.sound;dyn.hidden=true});
 };
-/* Gravar foto/vídeo real quando o navegador permite */
+/* Gravar foto/vídeo real quando o navegador permite. Gravação sem
+   espelho (imagem real do stream/canvas); só a pré-visualização
+   frontal é espelhada para o movimento ser esquerda=esquerda. */
 let recorder=null,recChunks=[],recStarted=0,recInt=null;
 function showCapture(url,kind){
  openSheet(`${sheetHead(kind==='foto'?'Foto':'Vídeo')}
@@ -1043,7 +1038,7 @@ $('#btnStartLive').onclick=()=>{
 };
 /* Inicializar estado guardado */
 applyLanguage(S.language||'auto');
-applyProfile();syncFeedButtons();applyEffect(S.effect||'none');
+applyProfile();syncFeedButtons();
 gridOverlay.hidden=!S.grid;textOverlay.textContent=S.overlayText||'';textOverlay.hidden=!S.overlayText;
 if(S.sound)$('#camTopPill').textContent='♪ '+S.sound;
 })();
@@ -1052,6 +1047,7 @@ if(S.sound)$('#camTopPill').textContent='♪ '+S.sound;
 (() => {
 'use strict';
 const key='dpl_v14';let S={};try{S=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+delete S.faceFx;delete S.effect; /* efeitos removidos a pedido dele */
 S.liveSafety=Object.assign({adult:false,comments:true,gifts:true,guests:true,recording:true,wordFilter:true,who:'todos',verified:{}},S.liveSafety||{});
 S.moderators=S.moderators||[];S.seats=S.seats||{};
 const persist=()=>{try{const cur=JSON.parse(localStorage.getItem(key)||'{}');Object.assign(cur,S);localStorage.setItem(key,JSON.stringify(cur))}catch{}};
@@ -1063,6 +1059,7 @@ function openBox(title,body){sheet.innerHTML=`<div class="sheet-head"><h3>${esc(
 /* Inverter frontal/traseira de verdade */
 async function flipCamera(){
  state.facing=state.facing==='user'?'environment':'user';
+ applyCssZoom(); /* frontal espelhada, traseira normal, logo ao inverter */
  try{await startCamera();toast(state.facing==='user'?'📷 Câmara frontal':'📷 Câmara traseira')}
  catch{toast('📷 Não foi possível inverter a câmara.')}
 }
@@ -1087,49 +1084,6 @@ function openEnhance(){
  $('#enhReset').onclick=()=>{S.palette='Original';S.brightness=100;S.contrast=100;persist();video.style.filter='';openEnhance()};
 }
 $('#toolEnhance').onclick=openEnhance;$('#railEnhance').onclick=openEnhance;
-
-/* Efeitos à frente da cara, seguindo a cabeça */
-const faceFx=document.createElement('div');faceFx.id='faceFx';faceFx.hidden=true;stage.appendChild(faceFx);
-let fxItem='',fxTimer=null,fxPos={x:.5,y:.34},prevFrame=null;
-const fxCanvas=document.createElement('canvas');fxCanvas.width=64;fxCanvas.height=36;
-async function trackFace(){
- if(!fxItem||stage.hidden)return;
- let found=null;
- try{
-  if(window.FaceDetector&&video.videoWidth){
-   const detector=new window.FaceDetector({fastMode:true,maxDetectedFaces:1});
-   const faces=await detector.detect(video);
-   if(faces&&faces[0]){const b=faces[0].boundingBox;found={x:(b.x+b.width/2)/video.videoWidth,y:(b.y+b.height/2)/video.videoHeight,w:b.width/video.videoWidth}}
-  }
- }catch{}
- if(!found&&video.videoWidth){
-  /* Sem deteção: segue movimento aproximado por diferença de imagem. */
-  try{
-   const ctx=fxCanvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(video,0,0,64,36);
-   const img=ctx.getImageData(0,0,64,36).data;let sx=0,sy=0,n=0;
-   if(prevFrame){for(let y=2;y<20;y++)for(let x=8;x<56;x++){const i=(y*64+x)*4;const d=Math.abs(img[i]-prevFrame[i])+Math.abs(img[i+1]-prevFrame[i+1]);if(d>70){sx+=x;sy+=y;n++}}}
-   prevFrame=new Uint8ClampedArray(img);
-   if(n>18)found={x:sx/n/64,y:sy/n/36,w:.34};
-  }catch{}
- }
- if(found){fxPos.x+=(found.x-fxPos.x)*.35;fxPos.y+=(found.y-fxPos.y)*.35;
-  const size=Math.max(74,Math.min(190,(found.w||.34)*stage.clientWidth*1.25));
-  faceFx.style.left=(fxPos.x*100)+'%';faceFx.style.top=(fxPos.y*100)+'%';faceFx.style.fontSize=size+'px'}
-}
-function setFaceFx(item){
- fxItem=item;S.faceFx=item;persist();
- faceFx.textContent=item;faceFx.hidden=!item;
- clearInterval(fxTimer);
- if(item){trackFace();fxTimer=setInterval(trackFace,180);if(fxTimer&&fxTimer.unref)fxTimer.unref()}
-}
-function openFaceEffects(){
- const items=[['','Sem efeito','✕'],['👑','Coroa','👑'],['🕶️','Óculos','🕶️'],['💎','Diamante','💎'],['🎩','Chapéu','🎩'],['😇','Anjo','😇'],['🔥','Fogo','🔥'],['🦁','Leão','🦁'],['🌹','Rosa','🌹']];
- openBox('Efeitos na cara',`<p class="muted small">${window.FaceDetector?'Deteção de cara do navegador ativa.':'Sem deteção de cara neste navegador: o efeito segue o movimento aproximado.'}</p>
- <div class="choice-grid">${items.map(([v,n,e])=>`<button data-face-fx="${v}" class="${fxItem===v?'on':''}"><span>${e}</span>${n}</button>`).join('')}</div>`);
- $$('[data-face-fx]').forEach(b=>b.onclick=()=>{setFaceFx(b.dataset.faceFx);openFaceEffects()});
-}
-$('#toolEffects').onclick=openFaceEffects;
-if(S.faceFx)setFaceFx(S.faceFx);
 
 /* Definições pré-live: segurança antes da live */
 function safetyToggle(keyName,label){

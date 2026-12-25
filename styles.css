@@ -948,8 +948,6 @@ input,select{background:#1a1a1a!important;color:#fff;border:1px solid rgba(255,2
  text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .durations button.on{background:#fff;color:#000;border-radius:999px;text-shadow:none}
 .record-row{display:flex;justify-content:center;align-items:center;gap:26px}
-.effect-dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
- background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);font-size:1.05rem}
 #btnRecord{width:82px;height:82px;border-radius:50%;background:#fe2c55;border:5px solid #fff;
  box-shadow:0 0 0 2px rgba(0,0,0,.35);flex:0 0 82px;padding:0}
 #btnRecord.recording{border-radius:24px;transform:scale(.92)}
@@ -987,7 +985,7 @@ input,select{background:#1a1a1a!important;color:#fff;border:1px solid rgba(255,2
  padding:13px;margin:0 12px}
 @media (max-width:380px){
  .create-modes{gap:20px}.prelive-tools button{font-size:.6rem}
- .effect-dot{width:42px;height:42px}.record-row{gap:16px}
+ .record-row{gap:16px}
 }
 
 /* ===== v14: botões funcionais, comentários, definições, idiomas ===== */
@@ -1065,7 +1063,6 @@ input,select{background:#1a1a1a!important;color:#fff;border:1px solid rgba(255,2
 .choice-grid button.on{border-color:#fe2c55}
 .emoji-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .emoji-grid button{background:#1a1a1a;border:0;border-radius:15px;padding:15px;font-size:1.6rem}
-.effect-dot{color:#fff;cursor:pointer}.effect-dot.on{border-color:#fe2c55;background:rgba(254,44,85,.35)}
 #gridOverlay{position:absolute;inset:0;z-index:60;pointer-events:none;
  background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.45) 33.4%,transparent 33.6%,transparent 66.2%,rgba(255,255,255,.45) 66.4%,transparent 66.6%),
  linear-gradient(transparent 33.2%,rgba(255,255,255,.45) 33.4%,transparent 33.6%,transparent 66.2%,rgba(255,255,255,.45) 66.4%,transparent 66.6%)}
@@ -1089,8 +1086,6 @@ textarea{background:#1a1a1a;color:#fff;border:1px solid rgba(255,255,255,.2);bor
 .palette-grid button{background:#1a1a1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:10px 5px;font-weight:800;font-size:.76rem}
 .palette-grid button span{display:block;height:42px;border-radius:11px;margin-bottom:7px}
 .palette-grid button.on{border-color:#fe2c55;box-shadow:0 0 0 1px #fe2c55}
-#faceFx{position:absolute;z-index:66;left:50%;top:34%;transform:translate(-50%,-50%);
- pointer-events:none;line-height:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));transition:left .16s,top .16s}
 .box-subtitle{margin:18px 0 8px;font-size:.86rem;color:#fff}
 .segmented{display:flex;gap:7px}.segmented button{flex:1;background:#222;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 4px;font-weight:800}
 .segmented button.on{background:#fe2c55;border-color:#fe2c55}
