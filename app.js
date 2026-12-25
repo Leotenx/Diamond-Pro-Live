@@ -16,7 +16,7 @@ const I18N = {
     confirmExitTitle:'Confirmar para desligar?',confirmExitNote:'Se não confirmares, continuas em live.',
     confirmExit:'Confirmar para desligar',stayLive:'Continuar em live',liveSummary:'Resumo da live',
     backHome:'Voltar à página inicial',wallet:'Carteira',balance:'Saldo',cardBank:'Cartão / Banco',
-    payNote:'Pagamentos ainda não ligados: nenhum valor é cobrado nesta versão.',close:'Fechar',
+    payNote:'Pagamentos em ativação: nenhum valor é cobrado.',close:'Fechar',
     privacy:'Privacidade',security:'Segurança da conta',notifications:'Notificações',
     language:'Idioma (automático)',liveSettings:'Definições de LIVE',blocked:'Contas bloqueadas',
     createAccount:'Criar conta',username:'Nome de utilizador',phoneOptional:'Telemóvel (opcional)',
@@ -34,7 +34,7 @@ const I18N = {
     confirmExitTitle:'Confirm to end?',confirmExitNote:'If you do not confirm, you stay live.',
     confirmExit:'Confirm to end',stayLive:'Stay live',liveSummary:'Live summary',
     backHome:'Back to home',wallet:'Wallet',balance:'Balance',cardBank:'Card / Bank',
-    payNote:'Payments are not connected yet: nothing is charged in this version.',close:'Close',
+    payNote:'Payments are being activated: nothing is charged.',close:'Close',
     privacy:'Privacy',security:'Account security',notifications:'Notifications',
     language:'Language (automatic)',liveSettings:'LIVE settings',blocked:'Blocked accounts',
     createAccount:'Create account',username:'Username',phoneOptional:'Phone (optional)',
@@ -52,7 +52,7 @@ const I18N = {
     confirmExitTitle:'¿Confirmar para terminar?',confirmExitNote:'Si no confirmas, sigues en directo.',
     confirmExit:'Confirmar para terminar',stayLive:'Seguir en directo',liveSummary:'Resumen del directo',
     backHome:'Volver al inicio',wallet:'Cartera',balance:'Saldo',cardBank:'Tarjeta / Banco',
-    payNote:'Pagos aún no conectados: no se cobra nada en esta versión.',close:'Cerrar',
+    payNote:'Pagos en activación: no se cobra nada.',close:'Cerrar',
     privacy:'Privacidad',security:'Seguridad de la cuenta',notifications:'Notificaciones',
     language:'Idioma (automático)',liveSettings:'Ajustes de LIVE',blocked:'Cuentas bloqueadas',
     createAccount:'Crear cuenta',username:'Nombre de usuario',phoneOptional:'Teléfono (opcional)',
@@ -70,7 +70,7 @@ const I18N = {
     confirmExitTitle:'Confirmer pour terminer ?',confirmExitNote:'Sans confirmation, tu restes en direct.',
     confirmExit:'Confirmer pour terminer',stayLive:'Rester en direct',liveSummary:'Résumé du direct',
     backHome:'Retour à l’accueil',wallet:'Portefeuille',balance:'Solde',cardBank:'Carte / Banque',
-    payNote:'Paiements pas encore connectés : rien n’est débité dans cette version.',close:'Fermer',
+    payNote:'Paiements en cours d’activation : rien n’est débité.',close:'Fermer',
     privacy:'Confidentialité',security:'Sécurité du compte',notifications:'Notifications',
     language:'Langue (automatique)',liveSettings:'Réglages LIVE',blocked:'Comptes bloqués',
     createAccount:'Créer un compte',username:'Nom d’utilisateur',phoneOptional:'Téléphone (optionnel)',
@@ -107,31 +107,31 @@ $$('#bottomNav [data-screen]').forEach(btn => btn.onclick = () => {
   $('#topbar').style.display = btn.dataset.screen === 'profile' ? 'none' : '';
 });
 
-/* ---------- Feed / histórias / amigos / entrada (estrutura, sem pessoas falsas) ---------- */
-const DEMO_STORIES = [['+', 'A tua story', 'own'], ['DP', 'DIAMOND…', ''], ['LF', 'Lisboa F…', ''],
-  ['PL', 'Pixel Leo', ''], ['DK', 'DJ Kairos', ''], ['M', 'Marta…', '']];
-const storyHtml = DEMO_STORIES.map(([ini, name, cls]) =>
+/* ---------- Feed / histórias / amigos / entrada: conteúdo DIAMOND PRO LIVE ---------- */
+const INITIAL_STORIES = [['+', 'A tua story', 'own'], ['DP', 'DIAMOND…', ''], ['LX', 'Lisboa', ''],
+  ['●', 'LIVE', ''], ['⚔', 'Batalhas', ''], ['🎁', 'Presentes', '']];
+const storyHtml = INITIAL_STORIES.map(([ini, name, cls]) =>
   `<div class="story"><div class="ring ${cls}"><span>${ini}</span></div>${name}</div>`).join('');
 $('#stories').innerHTML = storyHtml;
 $('#inboxStories').innerHTML = storyHtml;
 $('#feed').innerHTML = `
   <article class="feed-card"><img class="feed-photo" src="/feed.webp" alt="Lisboa à noite com elétrico amarelo"><div class="feed-shade" aria-hidden="true"></div>
-    <div class="feed-meta"><b>Lisboa Futura</b> <span class="handle-light">@lisboa.futura</span> <span class="demo-badge">demo</span>
+    <div class="feed-meta"><b>DIAMOND PRO LIVE</b> <span class="handle-light">@diamondprolive</span>
     <p>Lisboa 2027: o elétrico passa e a cidade brilha.<br>Segue para veres a próxima rua ✨</p>
-    <small>♪ som original · @lisboa.futura · som original</small></div>
+    <small>♪ som original · @diamondprolive</small></div>
     <div class="feed-actions">
-    <button class="rail-avatar" data-act="follow"><span>LF</span><i>+</i></button>
-    <button data-act="like">🤍<small>19,2 mil</small></button>
+    <button class="rail-avatar" data-act="follow"><span>DP</span><i>+</i></button>
+    <button data-act="like">🤍<small>Gostos</small></button>
     <button data-act="comment">💬<small>Live</small></button>
     <button data-act="save">🔖<small>Guardar</small></button>
     <button class="rail-gift" data-act="gift">🎁</button></div>
   </article>`;
-let feedLikes = 19200;
+let feedLiked = false;
 $$('#feed [data-act]').forEach(b => b.onclick = () => {
   if (b.dataset.act === 'share') openModal('#modalShare');
-  else if (b.dataset.act === 'like') { feedLikes++; b.querySelector('small').textContent = '19,2 mil'; b.firstChild.textContent = '❤️'; }
+  else if (b.dataset.act === 'like') { feedLiked = !feedLiked; b.firstChild.textContent = feedLiked ? '❤️' : '🤍'; }
   else if (b.dataset.act === 'gift') openCreate('live');
-  else toast('💎 demo');
+  else toast('💎 DIAMOND PRO LIVE');
 });
 $$('.feed-tabs button').forEach(b => b.onclick = () => {
   if (b.id === 'btnLiveTab') { openCreate('live'); return; }
@@ -139,29 +139,29 @@ $$('.feed-tabs button').forEach(b => b.onclick = () => {
 });
 $('#btnSearch').onclick = () => toast('⌕ DIAMOND PRO LIVE');
 $('#friendsList').innerHTML = [['DP','DIAMOND PRO LIVE 👑✓','@diamondprolive','dp-avatar'],
-  ['LF','Lisboa Futura','@lisboa.futura · demo',''],['PL','Pixel Leo','@pixel.leo · demo',''],
-  ['DK','DJ Kairos','@dj.kairos · demo','']].map(([ini,name,handle,cls]) =>
+  ['LX','Lisboa','Conteúdo DIAMOND PRO LIVE',''],['●','Lives','Conteúdo DIAMOND PRO LIVE',''],
+  ['⚔','Batalhas','Conteúdo DIAMOND PRO LIVE','']].map(([ini,name,handle,cls]) =>
   `<div class="row-card friend-row"><div class="avatar ${cls}">${ini}</div>
    <div><b>${name}</b><div class="muted">${handle}</div></div><span class="friend-dot"></span></div>`).join('');
-const DEMO_INBOX = [
+const INITIAL_INBOX = [
   ['DP','DIAMOND PRO LIVE','Bem-vindo à DIAMOND PRO LIVE 💎','agora','dp-avatar'],
-  ['LF','Lisboa Futura','A live de Lisboa começa já ✨','12 min',''],
-  ['PL','Pixel Leo','Enviou-te um presente demo 🎁','1 h',''],
-  ['DK','DJ Kairos','Batalha hoje à noite? ⚔️','3 h',''],
-  ['M','Marta','Adorei a tua story 💜','ontem','']];
-$('#inboxList').innerHTML = DEMO_INBOX.map(([ini,name,preview,time,cls]) =>
+  ['LX','Lisboa','Novo conteúdo de Lisboa ✨','hoje',''],
+  ['🎁','Presentes','Descobre os presentes da live 🎁','hoje',''],
+  ['⚔','Batalhas','Prepara a tua próxima batalha ⚔️','hoje',''],
+  ['●','Lives','Entra em live com a tua câmara 💜','hoje','']];
+$('#inboxList').innerHTML = INITIAL_INBOX.map(([ini,name,preview,time,cls]) =>
   `<button class="row-card inbox-row" type="button"><span class="avatar ${cls}">${ini}</span>
    <span class="inbox-copy"><b>${name}</b><small>${preview}</small></span>
-   <span class="inbox-time">${time}<em>demo</em></span></button>`).join('') +
+   <span class="inbox-time">${time}</span></button>`).join('') +
   `<button class="row-card inbox-row inbox-account" type="button"><span class="avatar dp-avatar">💎</span>
    <span class="inbox-copy"><b>${T.createAccount}</b><small>Email + ${T.code.toLowerCase()}</small></span>
    <span class="inbox-chevron">›</span></button>`;
 $$('#inboxList .inbox-row').forEach((row,i)=>row.onclick=()=>{
-  if(i===DEMO_INBOX.length) openModal('#modalRegister'); else toast('💬 demo');
+  if(i===INITIAL_INBOX.length) openModal('#modalRegister'); else toast('💬 DIAMOND PRO LIVE');
 });
-$('#posts').innerHTML = `<div class="post-tile"><img src="/feed.webp" alt=""><span>Lisboa demo</span></div>
+$('#posts').innerHTML = `<div class="post-tile"><img src="/feed.webp" alt=""><span>Lisboa</span></div>
   <div class="post-tile post-logo"><img src="/logo.webp" alt=""><span>DIAMOND</span></div>
-  <div class="post-tile"><img src="/feed.webp" alt=""><span>Live demo</span></div>`;
+  <div class="post-tile"><img src="/feed.webp" alt=""><span>Live</span></div>`;
 $('#btnNearby').onclick = () => {
   if (!navigator.geolocation) return toast('📍 ✕');
   navigator.geolocation.getCurrentPosition(
@@ -200,7 +200,7 @@ $('#shareCopy').onclick = async () => {
 };
 $$('[data-share]').forEach(b => b.onclick = () => toast(b.dataset.share + ' ↗️'));
 
-/* ---------- Recarga igual ao exemplo (só UI, sem pagamentos reais) ---------- */
+/* ---------- Recarga igual ao exemplo; pagamentos em ativação ---------- */
 const PACKS = [
   { diamonds: 10, price: '0,50 €', badge: '', gems: '💎💎' },
   { diamonds: 50, price: '0,90 €', badge: '+10%', gems: '💎💎💎' },
@@ -246,10 +246,10 @@ $('#customAmount').oninput = event => {
   }
 };
 $$('.pay').forEach(button => button.onclick = () => toast(
-  `${button.dataset.pay}: pagamento ainda não ligado. Selecionado: ` +
+  `${button.dataset.pay}: Pagamentos em ativação. Selecionado: ` +
   `${selectedPack.diamonds.toLocaleString('pt-PT')} diamantes — ${selectedPack.price}. ` +
   'Nenhum valor foi cobrado nem creditado.'));
-$('#btnRechargeMore').onclick = () => toast('Pagamento ainda não ligado — nenhum valor é cobrado.');
+$('#btnRechargeMore').onclick = () => toast('Pagamentos em ativação — nenhum valor é cobrado.');
 $$('[data-recharge-nav]').forEach(button => button.onclick = () => {
   closeModal('#modalWallet');
   /* Aberta a partir da câmara/live: voltar ao mesmo sítio, sem
@@ -275,7 +275,8 @@ renderBalance();
    - Zoom só com pinça de dois dedos. Microfone ligado.
    ============================================================ */
 const video = $('#camVideo');
-let cssZoom = 1;
+const videoBg = $('#camVideoBg');
+let cssZoom = 0.8; /* mais longe possível por defeito */
 
 async function startCamera() {
   stopCamera();
@@ -305,7 +306,8 @@ async function startCamera() {
 
   state.stream = stream;
   video.srcObject = stream;
-  cssZoom = 1; applyCssZoom();
+  if (videoBg) videoBg.srcObject = stream;
+  cssZoom = 0.8; applyCssZoom();
 
   /* Qualidade real da lente: zoom mínimo (alvo 0,4x, cabeça+ombros
      longe) e foco/exposição/balanço contínuos quando expostos. */
@@ -313,7 +315,7 @@ async function startCamera() {
   try {
     const caps = track.getCapabilities ? track.getCapabilities() : {};
     const adv = {};
-    if (caps.zoom) adv.zoom = Math.max(caps.zoom.min || 0.4, 0.4);
+    if (caps.zoom) adv.zoom = caps.zoom.min; /* zoom mínimo real da lente frontal */
     if (caps.focusMode && caps.focusMode.includes('continuous')) adv.focusMode = 'continuous';
     if (caps.exposureMode && caps.exposureMode.includes('continuous')) adv.exposureMode = 'continuous';
     if (caps.whiteBalanceMode && caps.whiteBalanceMode.includes('continuous')) adv.whiteBalanceMode = 'continuous';
@@ -322,6 +324,8 @@ async function startCamera() {
 
   $('#micBadge').hidden = !stream.getAudioTracks().length;
   await video.play().catch(() => {});
+  if (videoBg) videoBg.play().catch(() => {});
+  fitCameraFrame();
   /* Resolução real pequena no selo do microfone (sem botão extra). */
   try {
     const st = track.getSettings ? track.getSettings() : {};
@@ -334,13 +338,43 @@ async function startCamera() {
 function stopCamera() {
   if (state.stream) state.stream.getTracks().forEach(t => t.stop());
   state.stream = null; video.srcObject = null;
+  if (videoBg) videoBg.srcObject = null;
+  stage.classList.remove('cam-landscape');
   $('#micBadge').hidden = true;
 }
+
+/* iOS pode entregar 1920x1080 landscape mesmo pedindo portrait.
+   Nesse caso NUNCA cover (crop = zoom gigante no boné): vídeo inteiro
+   contain centrado, pessoa longe cabeça+ombros, fundo desfocado discreto
+   do mesmo stream atrás. Portrait real => cover ecrã todo. */
+function fitCameraFrame() {
+  const w = video.videoWidth, h = video.videoHeight;
+  if (!w || !h) return;
+  stage.classList.toggle('cam-landscape', w > h);
+}
+video.addEventListener('loadedmetadata', fitCameraFrame);
+video.addEventListener('resize', fitCameraFrame);
+
+/* Altura real visível (barra do navegador iOS): palco = visualViewport,
+   para nenhum botão ficar escondido em baixo. */
+function fitStage() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const st = document.querySelector('#cameraStage');
+  st.style.height = vv.height + 'px';
+  st.style.top = vv.offsetTop + 'px';
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', fitStage);
+  window.visualViewport.addEventListener('scroll', fitStage);
+  fitStage();
+}
+window.addEventListener('orientationchange', () => setTimeout(fitStage, 60));
 
 function applyCssZoom() {
   /* Sem espelho/inversão e sem rotação: vídeo sempre centrado e a
      ocupar o ecrã todo. Pinça só amplia a partir do centro. */
-  video.style.transform = cssZoom > 1 ? `scale(${cssZoom})` : '';
+  video.style.transform = `scale(${cssZoom})`;
 }
 
 /* Zoom só pinça de dois dedos (sem botões de zoom) */
@@ -357,7 +391,7 @@ stage.addEventListener('touchmove', e => {
   if (e.touches.length === 2 && pinchStart > 0) {
     const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
                          e.touches[0].clientY - e.touches[1].clientY);
-    cssZoom = Math.min(3, Math.max(1, pinchZoomStart * d / pinchStart));
+    cssZoom = Math.min(3, Math.max(0.8, pinchZoomStart * d / pinchStart));
     applyCssZoom();
   }
 }, { passive: true });

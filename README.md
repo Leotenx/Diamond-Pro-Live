@@ -4,7 +4,7 @@ App futurística de lives: feed Para Ti, histórias, amigos, entrada, perfil
 verificado, câmara/Criar, live solo, batalhas, reuniões aberto/privado,
 presentes em diamantes (1–9.999, leão 3D máximo), carteira e recarga.
 
-**Tema:** escuro premium azul-noite/roxo quase preto, glass escuro, acentos roxo/dourado discretos (v9, qualidade da imagem de recarga em todo o site; feed com foto fotográfica Lisboa/noite em feed.webp, sem cartoon nem diamante gigante de fundo). Câmara frontal 1080×1920, 60fps se suportado. Ecrã de recarga igual ao exemplo aprovado: saldo real/demo, pacotes 10/0,50 €, 50/0,90 €, 500/4,99 €, 1.000/9,99 €, valor personalizado, Apple Pay principal e MB WAY/Revolut/Google Pay/Cartão bancário secundários.
+**Tema:** escuro premium azul-noite/roxo quase preto, glass escuro, acentos roxo/dourado discretos (v10, qualidade da imagem de recarga em todo o site; feed com foto fotográfica Lisboa/noite em feed.webp, sem cartoon nem diamante gigante de fundo). Câmara frontal 1080×1920, 60fps se suportado. Ecrã de recarga igual ao exemplo aprovado: saldo real local, pacotes 10/0,50 €, 50/0,90 €, 500/4,99 €, 1.000/9,99 €, valor personalizado, Apple Pay principal e MB WAY/Revolut/Google Pay/Cartão bancário secundários.
 
 Servidor Node **sem dependências externas**, estrutura **plana sem pastas**: todos os ficheiros na raiz.
 
@@ -74,7 +74,7 @@ Servidor Node **sem dependências externas**, estrutura **plana sem pastas**: to
 - **Sem transmissão pública real**: a live/batalha/reunião correm neste
   dispositivo. Streaming para espectadores exige servidor de mídia
   (WebRTC/SFU) e moderação — fase seguinte.
-- **Sem pagamentos reais**: o ecrã de recarga (Apple Pay principal,
+- **Pagamentos em ativação**: o ecrã de recarga (Apple Pay principal,
   MB WAY, Revolut, Google Pay, cartão bancário) é só a interface
   preparada, sem destino visível e sem cobranças nem crédito de
   diamantes. Ligar fornecedor de pagamentos na conta do dono antes de

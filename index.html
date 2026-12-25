@@ -6,7 +6,7 @@
 <title>DIAMOND PRO LIVE</title>
 <meta name="theme-color" content="#07071a">
 <link rel="icon" href="/logo.webp">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="stylesheet" href="/styles.css?v=11">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <img class="logo" src="/logo.webp" alt="DIAMOND PRO LIVE">
   <div class="brand"><span class="b-diamond">DIAMOND</span> <span class="b-pro">PRO</span> <span class="b-live">LIVE</span></div>
   <button class="icon-btn search-btn" id="btnSearch" aria-label="Pesquisar">⌕</button>
-  <button class="icon-btn wallet-pill" id="btnWalletTop" aria-label="Carteira">💎 <b id="balanceTop">0</b><small>demo</small></button>
+  <button class="icon-btn wallet-pill" id="btnWalletTop" aria-label="Carteira">💎 <b id="balanceTop">0</b></button>
 </header>
 
 <main id="screens">
@@ -49,7 +49,7 @@
     <div class="profile-head">
       <div class="avatar big dp-avatar" aria-hidden="true">DP</div>
       <div class="profile-actions">
-        <button class="diamond-pill" id="btnWalletProfile">💎 <b id="balanceProfile">0</b><small>demo</small></button>
+        <button class="diamond-pill" id="btnWalletProfile">💎 <b id="balanceProfile">0</b></button>
         <button class="edit-profile" id="btnEditProfile">Editar perfil</button>
       </div>
     </div>
@@ -83,6 +83,7 @@
 </nav>
 
 <div id="cameraStage" hidden>
+  <video id="camVideoBg" autoplay playsinline muted aria-hidden="true"></video>
   <video id="camVideo" autoplay playsinline muted></video>
   <div id="battlePane" hidden>
     <div class="battle-wait">⚔️<br><span data-i18n="waitingOpponent">A aguardar adversário…</span></div>
@@ -200,7 +201,7 @@
       <span class="recharge-balance-gem" aria-hidden="true">💎</span>
       <span class="recharge-balance-copy"><small>SALDO ATUAL</small>
         <span><b id="balanceWallet">0</b> diamantes <i aria-hidden="true">⊕</i></span>
-        <small>Disponível para enviar presentes e muito mais ⊕ · demo</small></span>
+        <small>Disponível para enviar presentes e muito mais</small></span>
       <img class="recharge-big-gem" src="/logo.webp" alt="" aria-hidden="true">
     </section>
 
@@ -221,7 +222,7 @@
     <button class="pay apple" data-pay="Apple Pay" aria-label="Pagar com Apple Pay">
       <span class="apple-mark" aria-hidden="true"></span><span>Pay</span><span class="recharge-chevron" aria-hidden="true">›</span>
     </button>
-    <p class="recharge-secure">🔒 Pagamento ainda não ligado — nenhum valor é cobrado.</p>
+    <p class="recharge-secure">🔒 Pagamentos em ativação — nenhum valor é cobrado.</p>
     <div class="pay-methods">
       <button class="pay" data-pay="MB WAY"><span class="pay-logo mbway-logo"><b>MB</b> WAY</span><span>MB WAY</span></button>
       <button class="pay" data-pay="Revolut"><span class="pay-logo revolut-logo">R</span><span>Revolut</span></button>
@@ -275,6 +276,6 @@
 </div></div>
 
 <div id="toast" hidden></div>
-<script src="/app.js?v=9"></script>
+<script src="/app.js?v=11"></script>
 </body>
 </html>
